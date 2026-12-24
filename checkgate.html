@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CheckGate Documentation — Lightweight Checklists &amp; DoD Validator for Jira</title>
+  <meta name="description" content="User documentation for CheckGate on Jira Cloud: issue checklists, Markdown import/export syntax, project templates, auto-apply rules, DoD workflow validator, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/checkgate-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FL</span>
+        <span>Forge Lite Suite</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html" class="active">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/checkgate-icon.svg" alt="CheckGate Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">CheckGate</h1>
+            <p class="hero-lead" style="margin:0;">
+              Lightweight Checklists, 1-Click Markdown Import, Auto-Applied Templates &amp; Definition of Done (DoD) Workflow Validator for Jira Cloud.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#markdown">Markdown Syntax</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>CheckGate</strong> on your Jira Cloud site.</li>
+          <li><strong>Start Using Checklists Inside Any Issue:</strong> Open any Jira issue and click the <strong>CheckGate Checklist</strong> panel (or app action button) to add items, paste Markdown, or apply a template.</li>
+          <li><strong>Configure Project Templates &amp; Auto-Apply Rules:</strong> Go to <strong>Project Settings → CheckGate Templates &amp; Rules</strong> to build reusable templates, map issue types (e.g., <em>Story</em>, <em>Bug</em>, or <code>*</code> for all issue types) for automatic attachment on issue creation, and choose your DoD gating mode.</li>
+          <li><strong>Enable the DoD Workflow Validator (Optional):</strong>
+            <ul>
+              <li>Open <strong>Project Settings → Workflows</strong> and edit your project workflow.</li>
+              <li>Select the target transition (for example, <em>In Review → Done</em>).</li>
+              <li>Open <strong>Validators → Add Validator</strong> and choose <strong>CheckGate All Mandatory Items Completed</strong>.</li>
+              <li>Save and publish the workflow.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>Module Title / Name</th>
+                <th>Role in Jira Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:issuePanel</code></td>
+                <td><strong>CheckGate Checklist</strong></td>
+                <td>Interactive checklist panel directly inside the Jira issue view with progress bar, inline editing, reordering, Markdown modal, and live <strong>DoD Gate: Ready / Blocked</strong> status.</td>
+              </tr>
+              <tr>
+                <td><code>jira:projectSettingsPage</code></td>
+                <td><strong>CheckGate Templates &amp; Rules</strong></td>
+                <td>Project-level administration page for creating templates, setting auto-apply rules by issue type, and configuring DoD validator behavior.</td>
+              </tr>
+              <tr>
+                <td><code>jira:workflowValidator</code></td>
+                <td><strong>CheckGate All Mandatory Items Completed</strong></td>
+                <td>Native Jira workflow transition validator that blocks transitions when required checklist items are incomplete and prints exact blocking item names inline.</td>
+              </tr>
+              <tr>
+                <td><code>trigger</code></td>
+                <td><code>avi:jira:created:issue</code></td>
+                <td>Automatically attaches matching project templates whenever a new Jira issue is created, with built-in idempotency for Forge event delivery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Clean, Interactive Issue Checklists</h3>
+        <ul>
+          <li>Add individual checklist tasks and organize them under clear section headers.</li>
+          <li>Check/uncheck items, edit text inline, reorder items (move up/down), toggle <strong>Mandatory</strong> vs. <strong>Optional</strong>, and clear completed items.</li>
+          <li>Live progress bar (e.g., <code>3/5 done</code>, <code>2 mandatory remaining</code>) plus an instant <strong>DoD Gate: Ready / Blocked</strong> status badge.</li>
+        </ul>
+
+        <h3>2. Reusable Project Templates &amp; Auto-Apply by Issue Type</h3>
+        <p>Save any issue's checklist as a project template or author templates in Markdown inside <strong>CheckGate Templates &amp; Rules</strong>. Apply templates manually in one click (<strong>Append</strong> or <strong>Replace</strong>), or bind them to specific Jira issue types (e.g., <em>Story → Story DoD</em>, <em>Bug → Triage Checklist</em>, or <code>*</code> wildcard fallback) so every newly created issue starts with the right checklist automatically.</p>
+
+        <h3>3. Native Definition of Done (DoD) Workflow Validator</h3>
+        <p>Attach <strong>CheckGate All Mandatory Items Completed</strong> to any workflow transition to enforce release, QA, or compliance sign-offs before closing tickets. Project settings support:</p>
+        <ul>
+          <li><strong>Gating Mode:</strong> Enforce <em>Mandatory items only</em> (recommended) or <em>All checklist items</em>.</li>
+          <li><strong>Empty Checklist Handling (<code>allowEmptyChecklist</code>):</strong> Allow issues without checklists to transition smoothly, or require a checklist to be present.</li>
+          <li><strong>Actionable Transition Errors:</strong> When blocked, Jira displays the exact incomplete item titles so engineers and QA know immediately what remains.</li>
+        </ul>
+
+        <h2 id="markdown">Markdown Import &amp; Export Syntax</h2>
+        <p>Paste standard Markdown into the <strong>Markdown Import</strong> modal to build structured checklists in one second, or export any checklist back to Markdown for Pull Requests and Confluence pages:</p>
+<pre><code>## Pre-Release Verification
+- [x] Unit tests passing in CI
+- [ ] ! Security review approved
+- [ ] *Required* Database migration tested
+- [ ] [!] Rollback plan documented
+- [ ] QA sign-off (required)
+- [ ] Update release notes (optional)</code></pre>
+        <p>Supported mandatory item markers: leading <code>!</code>, <code>*Required*</code>, <code>[!]</code>, or trailing <code>(required)</code>.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Storage</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Storage Key</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads issue metadata (issue ID, project key, issue type) needed to load checklists, evaluate workflow transitions, and match auto-apply template rules.</td>
+              </tr>
+              <tr>
+                <td><code>write:jira-work</code></td>
+                <td>Supports authorized Jira issue operations within project context.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Stores data exclusively in Atlassian Forge KVS (<code>@forge/kvs</code>) under namespaced keys: <code>issue-checklist:{issueId}</code>, <code>project-templates:{projectKey}</code>, and <code>project-rules:{projectKey}</code> (with a 200 KiB payload size guard).</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p>Every feature — including Markdown Import/Export, Unlimited Project Templates, Auto-Apply Rules, and the DoD Workflow Validator — is included in every tier.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jira User Tier</th>
+                <th>Monthly Price (USD)</th>
+                <th>Annual Price (2 Months Free)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 – 10 users</strong></td>
+                <td><strong>$0 (Free Forever)</strong></td>
+                <td><strong>$0 (Free Forever)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>11 – 100 users</strong></td>
+                <td>$0.50 / user / mo</td>
+                <td>$5.00 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>101 – 250 users</strong></td>
+                <td>$0.45 / user / mo</td>
+                <td>$4.50 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>251 – 1,000 users</strong></td>
+                <td>$0.38 / user / mo</td>
+                <td>$3.80 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>1,001+ users</strong></td>
+                <td>$0.30 / user / mo</td>
+                <td>$3.00 / user / yr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What happens if a Jira issue has no checklist when the DoD Workflow Validator runs?</summary>
+            <p>By default, safe empty-checklist handling (<code>allowEmptyChecklist</code>) lets issues with no checklist pass the transition so unrelated tickets aren't blocked. You can toggle this strictly in <strong>Project Settings → CheckGate Templates &amp; Rules</strong>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does CheckGate store user names or emails?</summary>
+            <p>No. CheckGate stores only the acting user's opaque Atlassian <code>accountId</code> for <code>updatedBy</code> audit metadata inside Atlassian Forge KVS. No names, email addresses, or credentials are stored.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will the issue-created auto-apply trigger ever duplicate a checklist?</summary>
+            <p>No. CheckGate tracks applied template IDs per issue so Atlassian Forge's at-least-once event delivery remains strictly idempotent.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I export checklists out of CheckGate?</summary>
+            <p>Yes. Click <strong>Markdown</strong> in the Issue Panel at any time to copy a clean Markdown representation of your checklist with zero vendor lock-in.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>CheckGate</strong> · Part of Forge Lite Suite
+        <p class="footer-note">
+          Need help? Contact <span class="placeholder">jungjung21b@gmail.com</span> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

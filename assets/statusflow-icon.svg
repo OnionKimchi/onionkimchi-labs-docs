@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-label="StatusFlow Icon">
+  <defs>
+    <linearGradient id="sf-bg" x1="12" y1="8" x2="132" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#403294"/>
+      <stop offset="55%" stop-color="#5243AA"/>
+      <stop offset="100%" stop-color="#8777D9"/>
+    </linearGradient>
+    <linearGradient id="sf-bar1" x1="28" y1="40" x2="80" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B3D4FF"/>
+      <stop offset="100%" stop-color="#4C9AFF"/>
+    </linearGradient>
+    <linearGradient id="sf-bar2" x1="28" y1="68" x2="116" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE380"/>
+      <stop offset="100%" stop-color="#FFAB00"/>
+    </linearGradient>
+    <linearGradient id="sf-bar3" x1="28" y1="96" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#79F2C0"/>
+      <stop offset="100%" stop-color="#36B37E"/>
+    </linearGradient>
+  </defs>
+  <!-- App Tile Background -->
+  <rect x="4" y="4" width="136" height="136" rx="30" fill="url(#sf-bg)"/>
+  <rect x="6" y="6" width="132" height="132" rx="28" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Subtle Timeline Container -->
+  <rect x="22" y="26" width="100" height="92" rx="16" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Vertical Flow Connector Line -->
+  <path d="M38 46 V98" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="4 4"/>
+
+  <!-- Status Row 1 (To Do -> In Progress) -->
+  <circle cx="38" cy="46" r="6.5" fill="#4C9AFF" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="52" y="40" width="42" height="12" rx="6" fill="url(#sf-bar1)"/>
+  <rect x="98" y="40" width="14" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.22"/>
+
+  <!-- Status Row 2 (Bottleneck Highlight Bar) -->
+  <circle cx="38" cy="72" r="6.5" fill="#FFAB00" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="52" y="66" width="60" height="12" rx="6" fill="url(#sf-bar2)"/>
+  <!-- Flow Arrow Tip on Bottleneck -->
+  <circle cx="106" cy="72" r="3" fill="#403294"/>
+
+  <!-- Status Row 3 (Done / Cycle Complete) -->
+  <circle cx="38" cy="98" r="6.5" fill="#36B37E" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="52" y="92" width="48" height="12" rx="6" fill="url(#sf-bar3)"/>
+  <!-- Upward Trend Arrow Accent -->
+  <path d="M105 101 L111 95 M111 95 H106.5 M111 95 V99.5" stroke="#E3FCEF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

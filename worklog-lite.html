@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worklog Lite Documentation — Simple Timesheets &amp; CSV Export for Jira</title>
+  <meta name="description" content="User documentation for Worklog Lite on Jira Cloud: setup, timesheet matrix modes, missing-hours checker, Quick Log modal, safe CSV export, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/worklog-lite-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FL</span>
+        <span>Forge Lite Suite</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Apps</a>
+        <a href="worklog-lite.html" class="active">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/worklog-lite-icon.svg" alt="Worklog Lite Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">Worklog Lite</h1>
+            <p class="hero-lead" style="margin:0;">
+              Simple Timesheets, Missing-Hours Checker, Quick Work Logging &amp; Safe CSV Export for Jira Cloud — built on native Jira worklogs.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <p>Worklog Lite works immediately with your existing native Jira Cloud worklogs — no database migration or external account setup required.</p>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>Worklog Lite</strong> on your Jira Cloud site (instant installation, 100% Forge-hosted).</li>
+          <li><strong>Open Timesheets:</strong>
+            <ul>
+              <li>For cross-project team rollups, click <strong>Apps → Worklog Lite Timesheets</strong> in the top Jira navigation bar.</li>
+              <li>For a single project, open any Jira project and select <strong>Project Timesheets</strong> in the left sidebar.</li>
+            </ul>
+          </li>
+          <li><strong>Configure Targets &amp; Billable Projects (Optional):</strong> Open the <strong>Settings</strong> tab to set your team's daily target (default <code>8h/day</code>) or weekly target (default <code>40h/week</code>), working days (default Mon–Fri), and mark projects as <strong>Billable</strong> or <strong>Non-Billable</strong>.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>UI Title</th>
+                <th>Where to Find It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:globalPage</code></td>
+                <td><strong>Worklog Lite Timesheets</strong></td>
+                <td>Top Jira Navigation → <strong>Apps → Worklog Lite Timesheets</strong> (route: <code>worklog-lite</code>). Aggregates worklogs across all projects you can access.</td>
+              </tr>
+              <tr>
+                <td><code>jira:projectPage</code></td>
+                <td><strong>Project Timesheets</strong></td>
+                <td>Left Project Sidebar → <strong>Project Timesheets</strong> (route: <code>worklog-lite-project</code>). Automatically scoped to the active Jira project.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Instant Weekly &amp; Monthly Timesheet Matrices</h3>
+        <p>Slice native Jira worklogs across five grouping modes with timezone-aware boundary handling:</p>
+        <ul>
+          <li><strong>User × Day</strong> — Daily hour breakdown per team member for weekly check-ins.</li>
+          <li><strong>User × Week</strong> — Multi-week or monthly summary per user.</li>
+          <li><strong>Project × User</strong> — Compare total effort across client and internal projects.</li>
+          <li><strong>Epic × User</strong> — Roll up logged time by Jira Epic.</li>
+          <li><strong>Issue × User</strong> — Granular issue-level effort breakdown.</li>
+        </ul>
+        <p>Switch between <strong>This Week</strong>, <strong>Last Week</strong>, <strong>This Month</strong>, <strong>Last Month</strong>, or any <strong>Custom Date Range</strong> (up to 366 days). Worklog Lite automatically pads JQL <code>worklogDate</code> queries by ±1 day and filters precisely in your timezone, and paginates issues with more than 20 worklogs so no time is missed.</p>
+
+        <h3>2. Missing Hours / Under-Logged Checker</h3>
+        <p>Configure daily or weekly target hours and working days (e.g., Mon–Fri). The Missing Hours view highlights under-logged and zero-logged team members, shows completion percentages, and calculates exact hour shortfalls so managers never have to chase timesheets manually.</p>
+
+        <h3>3. Quick Log Work Without Leaving the Grid</h3>
+        <p>Click <strong>Quick Log</strong> to log time directly onto any Jira issue via Jira's native worklog REST API (<code>POST /rest/api/3/issue/{issueKey}/worklog</code>). Supports natural duration formats including <code>1h 30m</code>, <code>1.5h</code>, <code>45m</code>, and <code>1:30</code>.</p>
+
+        <h3>4. Billable vs. Non-Billable Project Tagging</h3>
+        <p>Tag client projects as <strong>Billable</strong> and internal projects as <strong>Non-Billable</strong> in Settings (stored in Forge KVS) to track team utilization and filter reports or CSV exports cleanly for client invoicing.</p>
+
+        <h3>5. Safe One-Click CSV Export (Excel &amp; Google Sheets Ready)</h3>
+        <p>Export three ready-to-use RFC 4180 CSV formats: <strong>Detailed Worklogs</strong>, <strong>Aggregated Summary Matrix</strong>, or <strong>Missing Hours Compliance</strong>. Includes optional UTF-8 BOM for Microsoft Excel compatibility and built-in <strong>OWASP CSV Formula Injection Neutralization</strong> (leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, and <code>\r</code> characters are safely escaped).</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Storage</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads Jira issues, projects, epics, and worklogs via modern <code>/rest/api/3/search/jql</code> and worklog endpoints in the viewing user's context (<code>api.asUser()</code>).</td>
+              </tr>
+              <tr>
+                <td><code>write:jira-work</code></td>
+                <td>Writes native Jira worklogs only when a user submits the <strong>Quick Log Work</strong> modal.</td>
+              </tr>
+              <tr>
+                <td><code>read:jira-user</code></td>
+                <td>Resolves Jira user display names and avatars for timesheet grouping and filtering.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Saves site/project settings (target hours, working days, billable tags) and user view preferences inside Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p>All features are included in every tier — including the <strong>Free Forever tier for teams up to 10 Jira users</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jira User Tier</th>
+                <th>Monthly Price (USD)</th>
+                <th>Annual Price (2 Months Free)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 – 10 users</strong></td>
+                <td><strong>$0 (Free Forever)</strong></td>
+                <td><strong>$0 (Free Forever)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>11 – 100 users</strong></td>
+                <td>$0.60 / user / mo</td>
+                <td>$6.00 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>101 – 250 users</strong></td>
+                <td>$0.50 / user / mo</td>
+                <td>$5.00 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>251 – 1,000 users</strong></td>
+                <td>$0.40 / user / mo</td>
+                <td>$4.00 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>1,001+ users</strong></td>
+                <td>$0.25 / user / mo</td>
+                <td>$2.50 / user / yr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Will we lose our worklogs if we uninstall Worklog Lite?</summary>
+            <p>No. Every worklog logged through Quick Log Work is stored natively on the Jira issue itself using Jira's standard worklog API. You can uninstall anytime with zero data loss or vendor lock-in.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can users see worklogs from private projects they don't have access to?</summary>
+            <p>No. All Jira REST API calls run via <code>api.asUser().requestJira(...)</code>, so Jira automatically enforces each user's native project browse and issue security permissions.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Worklog Lite work with issues that have dozens or hundreds of worklogs?</summary>
+            <p>Yes. When an issue has more than 20 worklogs (Jira's inline search limit), Worklog Lite automatically paginates <code>GET /rest/api/3/issue/{key}/worklog</code> to retrieve every worklog accurately.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does any timesheet data leave Atlassian Cloud?</summary>
+            <p>Never. Worklog Lite runs 100% on Atlassian Forge with zero external egress permissions. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a> for full details.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Worklog Lite</strong> · Part of Forge Lite Suite
+        <p class="footer-note">
+          Need help? Contact <span class="placeholder">jungjung21b@gmail.com</span> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

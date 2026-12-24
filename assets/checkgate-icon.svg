@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-label="CheckGate Icon">
+  <defs>
+    <linearGradient id="cg-bg" x1="10" y1="8" x2="134" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#006644"/>
+      <stop offset="52%" stop-color="#00875A"/>
+      <stop offset="100%" stop-color="#0065FF"/>
+    </linearGradient>
+    <linearGradient id="cg-shield" x1="32" y1="24" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#E3FCEF" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="cg-badge" x1="74" y1="74" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0052CC"/>
+      <stop offset="100%" stop-color="#2684FF"/>
+    </linearGradient>
+  </defs>
+  <!-- App Tile Background -->
+  <rect x="4" y="4" width="136" height="136" rx="30" fill="url(#cg-bg)"/>
+  <rect x="6" y="6" width="132" height="132" rx="28" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Geometric Gate / Shield Container -->
+  <path d="M72 22 L112 36 V69 C112 96 94 114 72 124 C50 114 32 96 32 69 V36 L72 22 Z" fill="url(#cg-shield)"/>
+  <path d="M72 27 L107 39.2 V69 C107 92.8 91.2 109.2 72 118.4 C52.8 109.2 37 92.8 37 69 V39.2 L72 27 Z" stroke="#ABF5D1" stroke-width="2"/>
+
+  <!-- Checklist Rows inside Shield -->
+  <!-- Row 1 (Checked) -->
+  <rect x="46" y="48" width="12" height="12" rx="3.5" fill="#00875A"/>
+  <path d="M49 54 L51.3 56.3 L55.5 51.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="51" width="34" height="6" rx="3" fill="#091E42" fill-opacity="0.82"/>
+
+  <!-- Row 2 (Checked) -->
+  <rect x="46" y="68" width="12" height="12" rx="3.5" fill="#00875A"/>
+  <path d="M49 74 L51.3 76.3 L55.5 71.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="71" width="28" height="6" rx="3" fill="#091E42" fill-opacity="0.64"/>
+
+  <!-- Row 3 (Mandatory Gate Item) -->
+  <rect x="46" y="88" width="12" height="12" rx="3.5" fill="#DEEBFF" stroke="#0052CC" stroke-width="2"/>
+  <rect x="64" y="91" width="20" height="6" rx="3" fill="#0052CC" fill-opacity="0.5"/>
+
+  <!-- Gate Approved Checkmark Badge -->
+  <circle cx="99" cy="99" r="21" fill="#004D33" fill-opacity="0.22"/>
+  <circle cx="97" cy="97" r="20" fill="url(#cg-badge)" stroke="#FFFFFF" stroke-width="3.5"/>
+  <path d="M88.5 97 L94.2 102.8 L106 90.8" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StatusFlow Documentation — Time in Status, Cycle Time &amp; Bottleneck Tracker for Jira</title>
+  <meta name="description" content="User documentation for StatusFlow on Jira Cloud: read-only Time in Status issue panel, Business Hours, P50/P85 Cycle & Lead Time analytics, Bottleneck Dashboard Gadget, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/statusflow-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FL</span>
+        <span>Forge Lite Suite</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html" class="active">StatusFlow</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/statusflow-icon.svg" alt="StatusFlow Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-purple">Strictly Read-Only</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">StatusFlow</h1>
+            <p class="hero-lead" style="margin:0;">
+              Read-Only Time in Status, Business Hours, P50/P85 Cycle &amp; Lead Time, and Bottleneck Tracker across Issue Panels, Project Pages, and Jira Dashboards.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <p>StatusFlow computes metrics live from your existing Jira issue changelogs — no background indexing, no custom fields, and zero write permissions needed.</p>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>StatusFlow</strong> on your Jira Cloud site.</li>
+          <li><strong>View Any Issue's Time in Status:</strong> Open any Jira issue and expand the <strong>StatusFlow — Time in Status</strong> panel. Toggle between <strong>Calendar Hours (24/7)</strong> and <strong>Business Hours</strong> in one click.</li>
+          <li><strong>Explore Project Bottlenecks &amp; Settings:</strong> Click <strong>StatusFlow Analytics</strong> in the left project sidebar. Open the <strong>Settings</strong> tab to configure your team's working days, working hours, DST-free UTC offset, Cycle Start statuses, Done statuses, excluded terminal statuses, and stalled threshold.</li>
+          <li><strong>Add to a Jira Dashboard:</strong> Edit any Jira Dashboard → <strong>Add gadget</strong> → select <strong>StatusFlow Bottleneck Summary</strong>, then enter a Project Key or custom JQL query in Edit Mode.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>Module Title</th>
+                <th>Capabilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:issuePanel</code></td>
+                <td><strong>StatusFlow — Time in Status</strong></td>
+                <td>Per-status cumulative duration bars, current status uninterrupted age, automatic <strong>STALLED</strong> warning badge, reopen/bounce counters, expandable chronological transition timeline, and Calendar vs. Business Hours toggle.</td>
+              </tr>
+              <tr>
+                <td><code>jira:projectPage</code></td>
+                <td><strong>StatusFlow Analytics</strong></td>
+                <td>Project-wide Cycle/Lead Time KPIs (Avg, Median P50, P85), #1 Bottleneck callout, Stalled Open Issues table, Per-Issue Status Matrix with lookback/JQL filters, formula-safe CSV export, and per-project settings.</td>
+              </tr>
+              <tr>
+                <td><code>jira:dashboardGadget</code></td>
+                <td><strong>StatusFlow Bottleneck Summary</strong></td>
+                <td>Native Forge UI Kit Dashboard Gadget with full <strong>Edit</strong> and <strong>View</strong> modes. Filter by Project Key or custom JQL (e.g., <code>project = ENG AND sprint in openSprints()</code>) to display Cycle/Lead Time KPIs, #1 Bottleneck, average dwell times, and top stalled issues.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Issue-Level Time in Status &amp; Reopen Tracking</h3>
+        <p>See exactly where a ticket spent its lifetime directly on the Jira issue screen. StatusFlow automatically hydrates full changelogs via <code>GET /rest/api/3/issue/{key}/changelog</code> when an issue has more than 100 history entries, surfaces uninterrupted <strong>Current Status Age</strong>, flags <strong>STALLED</strong> tickets, and counts how many times an issue bounced back (reopened) into a status.</p>
+
+        <h3>2. Business Hours vs. 24/7 Calendar Hours</h3>
+        <p>Prevent weekends and overnight gaps from distorting your metrics. Configure working days (e.g., Mon–Fri), work start/end hours (e.g., 09:00–17:00), and a deterministic DST-free UTC offset per project, then switch between Calendar Hours and Business Hours instantaneously.</p>
+
+        <h3>3. P50 / P85 Cycle Time, Lead Time &amp; #1 Bottleneck Detection</h3>
+        <ul>
+          <li><strong>Cycle Time &amp; Lead Time Percentiles:</strong> Calculates Average, Median (<strong>P50</strong>), and <strong>P85</strong> so outliers don't skew your delivery forecasts.</li>
+          <li><strong>#1 Bottleneck Callout:</strong> Ranks active workflow statuses by average dwell time while automatically excluding configured terminal statuses (like <em>Done</em>, <em>Closed</em>, <em>Resolved</em>).</li>
+          <li><strong>Stalled Open Issues Report:</strong> Lists open tickets exceeding your configured dwell threshold so teams can unblock them in daily standups.</li>
+          <li><strong>Lookback Windows &amp; Custom JQL:</strong> Analyze issues across <code>14d</code>, <code>30d</code>, <code>90d</code>, <code>180d</code>, <code>All</code>, or any custom JQL filter.</li>
+        </ul>
+
+        <h3>4. Formula-Safe CSV Export</h3>
+        <p>Export the Per-Issue Status Matrix as RFC 4180 CSV with built-in OWASP spreadsheet formula-injection neutralization (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, and <code>\r</code> characters) for safe import into Excel, Google Sheets, or BI tools.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Read-Only Security</h2>
+        <div class="callout callout-green">
+          <p><strong>Strictly Read-Only on Jira Data:</strong> StatusFlow requests <strong>zero write permissions</strong>. It is technically impossible for StatusFlow to create, modify, transition, or delete any Jira issue.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads issue fields and status changelogs via <code>/rest/api/3/search/jql</code> and <code>/rest/api/3/issue/{key}/changelog</code> in the viewing user's permission context (<code>api.asUser()</code>).</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists only per-project StatusFlow settings (business hours, status names, stalled threshold) in Atlassian Forge KVS (<code>@forge/kvs</code>). <strong>Issue data and changelogs are never persisted.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p>All three modules (Issue Panel, Project Analytics Page, and Dashboard Gadget), Business Hours, Bottleneck Detection, and CSV Export are included in every plan.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jira User Tier</th>
+                <th>Monthly Price (USD)</th>
+                <th>Annual Price (Save ~17%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 – 10 users</strong></td>
+                <td><strong>$0 (Free Forever)</strong></td>
+                <td><strong>$0 (Free Forever)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>11 – 100 users</strong></td>
+                <td>$0.50 / user / mo</td>
+                <td>$5.00 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>101 – 250 users</strong></td>
+                <td>$0.45 / user / mo</td>
+                <td>$4.50 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>251 – 500 users</strong></td>
+                <td>$0.35 / user / mo</td>
+                <td>$3.50 / user / yr</td>
+              </tr>
+              <tr>
+                <td><strong>501+ users</strong></td>
+                <td>$0.25 / user / mo</td>
+                <td>$2.50 / user / yr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does StatusFlow work on historical Jira issues immediately after installation?</summary>
+            <p>Yes! StatusFlow reads Jira's native issue changelogs on demand, so you immediately get Time in Status, Cycle Time, Lead Time, and Bottleneck metrics for past and current tickets without waiting for data collection.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does StatusFlow handle issues with over 100 status/field changelog entries?</summary>
+            <p>Whenever Jira's search response truncates an issue's inline changelog, StatusFlow automatically paginates <code>GET /rest/api/3/issue/{key}/changelog</code> to merge the full chronological status history.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why does StatusFlow ask for excluded statuses like Done or Closed?</summary>
+            <p>Tickets naturally sit in terminal statuses (<em>Done</em>, <em>Closed</em>, <em>Resolved</em>) forever after completion. Excluding them ensures the <strong>#1 Bottleneck</strong> callout highlights real active workflow bottlenecks (like <em>In Review</em> or <em>Waiting for QA</em>).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does StatusFlow store any of our issue titles or changelogs?</summary>
+            <p>No. Issue data and changelogs are computed strictly in memory during each request and discarded immediately. Only your project-level settings (working hours, status names, stalled thresholds) are saved in Atlassian Forge KVS.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>StatusFlow</strong> · Part of Forge Lite Suite
+        <p class="footer-note">
+          Need help? Contact <span class="placeholder">jungjung21b@gmail.com</span> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA / Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

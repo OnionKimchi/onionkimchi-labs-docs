@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-label="Worklog Lite Icon">
+  <defs>
+    <linearGradient id="wl-bg" x1="12" y1="8" x2="132" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0052CC"/>
+      <stop offset="58%" stop-color="#0065FF"/>
+      <stop offset="100%" stop-color="#00A3BF"/>
+    </linearGradient>
+    <linearGradient id="wl-bar" x1="28" y1="92" x2="116" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#79F2C0"/>
+      <stop offset="100%" stop-color="#E6FCFF"/>
+    </linearGradient>
+    <linearGradient id="wl-card" x1="26" y1="24" x2="118" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <!-- App Tile Background -->
+  <rect x="4" y="4" width="136" height="136" rx="30" fill="url(#wl-bg)"/>
+  <rect x="6" y="6" width="132" height="132" rx="28" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Subtle Timesheet Grid Panel -->
+  <rect x="24" y="26" width="96" height="92" rx="14" fill="url(#wl-card)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Grid Row Bars (Timesheet Entries) -->
+  <rect x="34" y="40" width="32" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="34" y="58" width="22" height="10" rx="5" fill="#B3D4FF" fill-opacity="0.88"/>
+  <rect x="34" y="76" width="40" height="10" rx="5" fill="#79F2C0" fill-opacity="0.92"/>
+  <!-- Bottom Progress / Summary Bar -->
+  <rect x="34" y="96" width="76" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.24"/>
+  <rect x="34" y="96" width="54" height="10" rx="5" fill="url(#wl-bar)"/>
+
+  <!-- Clock Emblem Overlay -->
+  <circle cx="94" cy="58" r="28" fill="#0747A6" fill-opacity="0.32"/>
+  <circle cx="92" cy="56" r="26" fill="#FFFFFF"/>
+  <circle cx="92" cy="56" r="20" fill="#DEEBFF"/>
+  <!-- Clock Quarter Accent -->
+  <path d="M92 36 A20 20 0 0 1 112 56 L92 56 Z" fill="#00B8D9" fill-opacity="0.35"/>
+  <!-- Clock Hands -->
+  <path d="M92 43 V56 L103 62" stroke="#0052CC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="56" r="3.5" fill="#0747A6"/>
+</svg>
