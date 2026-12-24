@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeTemplates Documentation — Dry-Run Issue &amp; Epic Hierarchy Templates for Jira</title>
+  <meta name="description" content="User documentation for SafeTemplates on Jira Cloud by OnionKimchi Labs: Pre-Flight Dry-Run validator, Zero-Overwrite Guarantee, Safe Append, ordered Epic/Story/Sub-task batch creation, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/safetemplates-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (7)</a>
+        <a href="index.html#jira-apps" class="active">Jira Apps</a>
+        <a href="index.html#confluence-apps">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/safetemplates-icon.svg" alt="SafeTemplates Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-blue">Jira Cloud · Zero Overwrites</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">SafeTemplates</h1>
+            <p class="hero-lead" style="margin:0;">
+              Dry-Run Epic, Story &amp; Sub-task Hierarchy Templates for Jira Cloud — with a live <strong>Pre-Flight Dry-Run Validator</strong> and <strong>Zero-Overwrite Guarantee</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#variables">Variables &amp; Date Math</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>SafeTemplates</strong> on your Jira Cloud site.</li>
+          <li><strong>Open Your Project Template Workspace:</strong> Open any Jira project and select <strong>SafeTemplates</strong> in the left sidebar. Three starter templates are ready out of the box (<em>Client Onboarding Hierarchy</em>, <em>Feature Release Launch</em>, and <em>Incident Post-Mortem Safe Append</em>).</li>
+          <li><strong>Run Pre-Flight Dry-Run Before Creating Anything:</strong> Pick a hierarchy template, fill in any <code>{{variable}}</code> fields, and click <strong>Run Pre-Flight Dry-Run</strong>. SafeTemplates validates live Jira <code>createmeta</code>, required fields, permissions, and parent hierarchy rules with <strong>zero Jira writes</strong>.</li>
+          <li><strong>Launch Ordered Creation or Safe Append:</strong> Once every check is green, click <strong>Create Hierarchy</strong> to generate issues strictly sequentially — or open any existing issue and use the <strong>Apply SafeTemplate</strong> panel to non-destructively append sections or spawn child tasks.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>UI Title</th>
+                <th>Where to Find It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:projectPage</code></td>
+                <td><strong>SafeTemplates</strong></td>
+                <td>Left Project Sidebar → <strong>SafeTemplates</strong> (route: <code>safetemplates</code>). Full workspace for launching hierarchies with Pre-Flight Dry-Run, authoring templates visually, and reviewing the project Execution Ledger &amp; Run History.</td>
+              </tr>
+              <tr>
+                <td><code>jira:issuePanel</code></td>
+                <td><strong>Apply SafeTemplate</strong></td>
+                <td>Inside any Jira issue view (key: <code>safetemplates-panel</code>). Non-destructively appends formatted template sections below a horizontal divider (<code>---</code>), merges labels without overwriting, or spawns ordered child tasks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Pre-Flight Dry-Run Validator (Zero Orphan Tickets)</h3>
+        <p>Legacy template apps fire API calls blindly and fail halfway on ticket #4 due to a missing required custom field or permission, leaving broken orphan tickets behind. SafeTemplates enforces a server-side Pre-Flight Dry-Run check before creating a single issue:</p>
+        <ul>
+          <li>Audits live Jira project <code>createmeta</code> across every issue type and required custom/system field.</li>
+          <li>Verifies acting user permissions (<code>CREATE_ISSUES</code>, <code>LINK_ISSUES</code>, <code>EDIT_ISSUES</code>).</li>
+          <li>Validates every <code>{{variable}}</code> placeholder and resolves dynamic date offsets to strict <code>YYYY-MM-DD</code>.</li>
+          <li>Checks Jira parent-child hierarchy compatibility (Epic → Story/Task → Sub-task) plus cycle and depth guardrails.</li>
+          <li>Presents a clear <strong>Green / Red Pre-Flight Checklist</strong> — unlocking creation only when every check passes.</li>
+        </ul>
+
+        <h3>2. Zero-Overwrite Guarantee</h3>
+        <ul>
+          <li><strong>Never Hijacks Jira's Create Modal:</strong> Explicit opt-in launch ensures SafeTemplates never wipes text a teammate already typed into Jira's native Create dialog.</li>
+          <li><strong>Non-Destructive Safe Append:</strong> Applying a template to an existing issue appends rendered Atlassian Document Format (ADF) sections beneath a horizontal rule (<code>---</code>) and merges labels — keeping <strong>100% of existing description content and labels untouched</strong>.</li>
+        </ul>
+
+        <h3>3. Deterministic Sequential Creation &amp; Link Wiring</h3>
+        <p>Creates <strong>Epic → Stories/Tasks → Sub-tasks</strong> strictly sequentially in your exact top-to-bottom sequence (with optional <code>[01]</code>, <code>[02]</code>, <code>[03]</code> numbering prefixes), automatically wires Jira <code>parent</code> relationships and issue links (such as <code>Blocks</code> or <code>Relates</code>), and records a clickable <strong>Execution Ledger</strong> for every batch run.</p>
+
+        <h2 id="variables">Dynamic Variables &amp; Relative Due Dates</h2>
+        <p>Use double-brace placeholders anywhere in summaries, descriptions, labels, due dates, or custom fields — SafeTemplates discovers them automatically:</p>
+<pre><code>Epic Summary:   [{{client}}] Production Onboarding — {{sprint}}
+Due Date:       {{today+14d}}
+Kickoff Task:   Confirm security questionnaire with {{owner}} (due {{today+3d}})
+Go-Live Check:  Final readiness review (due {{today+2w}})</code></pre>
+        <p>Built-in relative date tokens (<code>{{today}}</code>, <code>{{today+3d}}</code>, <code>{{today+14d}}</code>, <code>{{today+2w}}</code>) evaluate deterministically to <code>YYYY-MM-DD</code> during Dry-Run preview.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Storage</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads project <code>createmeta</code>, user permissions, issue link types, and existing issue descriptions before Safe Append (via <code>api.asUser()</code>).</td>
+              </tr>
+              <tr>
+                <td><code>write:jira-work</code></td>
+                <td>Creates validated issue hierarchies, wires issue links, and performs non-destructive Safe Append updates only when triggered by the user after Pre-Flight checks pass.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists project templates (<code>project-templates:{projectKey}</code>) and recent execution run ledgers in Atlassian Forge KVS (<code>@forge/kvs</code>) with a built-in 200 KiB payload safeguard.</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p><strong>Free Forever for teams up to 10 Jira users</strong>, then <strong>~$0.50/user/month</strong> — flat, predictable pricing with Pre-Flight Dry-Run, Safe Append, Visual Hierarchy Builder, and Execution Ledgers included in every tier.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Can SafeTemplates accidentally overwrite an existing Jira ticket's description?</summary>
+            <p>No. SafeTemplates enforces a strict Zero-Overwrite Guarantee: it never injects into Jira's native Create dialog, and its Issue Panel uses Safe Append to add new sections below a divider while preserving 100% of existing text and labels.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does running Pre-Flight Dry-Run create or modify any Jira issues?</summary>
+            <p>Never. Dry-Run performs read-only checks against Jira's live <code>createmeta</code> and permission APIs so you can catch missing required custom fields or typos before a single issue is created.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will my created issues stay in Jira if we uninstall SafeTemplates?</summary>
+            <p>Yes. Every Epic, Story, Task, Sub-task, and link created by SafeTemplates is a 100% native Jira issue. Uninstalling the app never affects your Jira tickets.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does any template or Jira data leave Atlassian Cloud?</summary>
+            <p>Never. SafeTemplates runs 100% on Atlassian Forge with zero external egress permissions. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a>.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>SafeTemplates</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

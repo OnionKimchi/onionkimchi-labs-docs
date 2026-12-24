@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableLite Documentation — Fast Table Filter, Aggregator &amp; CSV Export for Confluence</title>
+  <meta name="description" content="User documentation for TableLite on Confluence Cloud by OnionKimchi Labs: zero-lag table filtering, sorting, Sum/Avg/Min/Max aggregations, Space Explorer, safe CSV export, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/tablelite-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (7)</a>
+        <a href="index.html#jira-apps">Jira Apps</a>
+        <a href="index.html#confluence-apps" class="active">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/tablelite-icon.svg" alt="TableLite Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-purple">Confluence Cloud · Read-Only</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">TableLite</h1>
+            <p class="hero-lead" style="margin:0;">
+              Zero-lag Confluence table filtering, type-aware sorting, automatic Sum/Avg/Min/Max summaries &amp; formula-safe CSV export — no nested macros ever required.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Confluence Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <p>TableLite works with standard native Confluence tables immediately — no wrapping, nesting, or migrating tables into custom macro syntax.</p>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>TableLite</strong> on your Confluence Cloud site (100% Forge-hosted, zero external setup).</li>
+          <li><strong>Insert One Macro on Any Page:</strong> Edit any Confluence page containing one or more normal tables, type <code>/tablelite</code>, and insert <strong>TableLite Filter &amp; Summary</strong> anywhere on the page.</li>
+          <li><strong>Filter, Sort &amp; Save a Preset:</strong> Publish the page. Pick your target table (if the page has multiple tables), apply column filters or sorting, choose summary metrics, and click <strong>Save View Preset</strong> so every reader sees your default view immediately.</li>
+          <li><strong>Browse Across an Entire Space:</strong> Open <strong>TableLite Space Explorer</strong> in the left Confluence space sidebar to discover, filter, aggregate, and export tables on any page in that space without adding macros first.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Confluence Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>UI Title</th>
+                <th>Where to Find It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>confluence:macro</code></td>
+                <td><strong>TableLite Filter &amp; Summary</strong></td>
+                <td>Insert via <code>/tablelite</code> on any Confluence page (key: <code>tablelite-macro</code>). Reads the current page's tables via Confluence REST API v2 with zero nested macro syntax.</td>
+              </tr>
+              <tr>
+                <td><code>confluence:spacePage</code></td>
+                <td><strong>TableLite Space Explorer</strong></td>
+                <td>Left Confluence Space Sidebar → <strong>TableLite Space Explorer</strong> (route: <code>tablelite</code>). Scans and opens tables across pages in the active space.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Zero-Lag Multi-Column Filtering &amp; Smart Type-Aware Sorting</h3>
+        <ul>
+          <li><strong>Global Quick Search:</strong> Filter across every cell in the table instantaneously in memory with zero page reloads.</li>
+          <li><strong>Smart Column Type Inference:</strong> Automatically detects <strong>Currency</strong> (<code>$</code>, <code>€</code>, <code>£</code>, <code>¥</code>, <code>₩</code>, including accounting negatives like <code>($500.00)</code>), <strong>Percentages</strong>, <strong>Numbers</strong>, <strong>Dates</strong>, and <strong>Text</strong>.</li>
+          <li><strong>Rich Filter Operators:</strong> Text (<code>contains</code>, <code>not contains</code>, <code>equals</code>, <code>starts with</code>), distinct value picker (<code>matches value</code>), numeric comparisons (<code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>=</code>, <code>between</code>), date ranges (<code>on</code>, <code>before</code>, <code>after</code>, <code>between</code>), and <code>is empty</code> / <code>is not empty</code>.</li>
+          <li><strong>True Numeric &amp; Chronological Sorting:</strong> Sorts <code>$10,000</code> after <code>$2,000</code> and dates chronologically, keeping empty cells cleanly at the bottom.</li>
+        </ul>
+
+        <h3>2. Live Numeric Aggregations &amp; Summary Footer</h3>
+        <p>Automatically computes <strong>Sum, Average, Min, Max, Count, and Non-Empty Count</strong> over filtered rows — updating format-preserving KPI summary cards and the interactive Summary Footer Row in real time as filters change.</p>
+
+        <h3>3. Multi-Table Picker &amp; Saved Macro View Presets</h3>
+        <p>Pages with multiple tables automatically display a Table Picker labeled by each table's preceding heading and row/column count. Save default filters, sort order, and summary metric per macro instance (<code>{pageId}:{macroId}</code>) in Atlassian Forge KVS so teammates always land on a curated view.</p>
+
+        <h3>4. Real-World Confluence Table Parsing</h3>
+        <p>Parses both modern <strong>Atlassian Document Format (ADF)</strong> and <strong>Confluence Storage HTML</strong> fallback while preserving Status Lozenges, Links, Dates, Mentions, Task Lists, and merged multi-row headers (<code>colspan</code> / <code>rowspan</code>).</p>
+
+        <h3>5. Formula-Injection-Safe RFC 4180 CSV Export</h3>
+        <p>Export your currently filtered and sorted view (with optional Summary Footer Row and UTF-8 BOM for Microsoft Excel) in one click. Built-in OWASP spreadsheet formula-injection neutralization safely escapes leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, CR, and leading-whitespace formula payloads.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Read-Only Security</h2>
+        <div class="callout callout-green">
+          <p><strong>Strictly Read-Only on Confluence Content:</strong> TableLite requests zero write permissions on Confluence pages or spaces. Every read runs as the signed-in user (<code>api.asUser()</code>), strictly inheriting Confluence page and space restrictions.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:page:confluence</code></td>
+                <td>Reads tables from the current Confluence page via Confluence REST API v2 in the viewing user's context.</td>
+              </tr>
+              <tr>
+                <td><code>read:space:confluence</code></td>
+                <td>Lists pages inside the active space for <strong>TableLite Space Explorer</strong> so users can browse and filter tables they have permission to view.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists saved macro view presets (selected table index, filter rules, sort column, summary metric) per <code>{pageId}:{macroId}</code> in Atlassian Forge KVS (<code>@forge/kvs</code>). <strong>Table cell data is never persisted.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p>Flat, predictable pricing — <strong>Free Forever for teams up to 10 Confluence users</strong>, then <strong>~$0.50/user/month</strong> with volume discounts for larger teams. All features (Macro, Space Explorer, Saved Presets, Aggregations, and Safe CSV Export) are included in every tier.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need to move my existing Confluence tables inside a wrapper macro?</summary>
+            <p>No. Keep authoring normal Confluence tables. Insert one <strong>TableLite Filter &amp; Summary</strong> macro anywhere on the page and TableLite reads your page's tables automatically.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can users see restricted Confluence pages inside Space Explorer?</summary>
+            <p>Never. All Confluence REST API v2 calls run via <code>api.asUser().requestConfluence(...)</code>, so Confluence automatically hides pages and spaces the user is not authorized to view.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does TableLite store copies of our Confluence table contents?</summary>
+            <p>No. Table contents are parsed transiently in memory during page view. Only lightweight macro view presets (filter/sort/metric configuration) are persisted in Atlassian Forge KVS.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does any page data leave Atlassian Cloud?</summary>
+            <p>Never. TableLite is 100% Runs on Atlassian Forge with zero external egress permissions. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a>.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>TableLite</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-label="SignOff Lite Icon">
+  <defs>
+    <linearGradient id="so-bg" x1="12" y1="8" x2="132" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#005249"/>
+      <stop offset="55%" stop-color="#00875A"/>
+      <stop offset="100%" stop-color="#36B37E"/>
+    </linearGradient>
+    <linearGradient id="so-doc" x1="28" y1="22" x2="104" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F5F7"/>
+    </linearGradient>
+    <linearGradient id="so-seal" x1="76" y1="74" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF991F"/>
+      <stop offset="100%" stop-color="#FFAB00"/>
+    </linearGradient>
+  </defs>
+  <!-- App Tile Background -->
+  <rect x="4" y="4" width="136" height="136" rx="30" fill="url(#so-bg)"/>
+  <rect x="6" y="6" width="132" height="132" rx="28" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Document Sheet with Folded Corner -->
+  <path d="M30 34 C30 27.373 35.373 22 42 22 H84 L106 44 V108 C106 114.627 100.627 120 94 120 H42 C35.373 120 30 114.627 30 108 V34 Z" fill="url(#so-doc)"/>
+  <path d="M84 22 V36 C84 40.418 87.582 44 92 44 H106 L84 22 Z" fill="#ABF5D1"/>
+
+  <!-- Document Lines & SHA-256 Chain Accent -->
+  <rect x="42" y="42" width="32" height="7" rx="3.5" fill="#006644"/>
+  <rect x="42" y="57" width="52" height="6" rx="3" fill="#42526E" fill-opacity="0.5"/>
+  <rect x="42" y="70" width="44" height="6" rx="3" fill="#42526E" fill-opacity="0.38"/>
+
+  <!-- Signature Line + Hash Dots -->
+  <path d="M42 96 C49 87 55 101 62 92 C66 87 70 95 75 93" stroke="#00875A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="42" y1="105" x2="74" y2="105" stroke="#C1C7D0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Verified Approval Seal Badge -->
+  <circle cx="99" cy="99" r="23" fill="#003D29" fill-opacity="0.25"/>
+  <circle cx="97" cy="97" r="22" fill="url(#so-seal)" stroke="#FFFFFF" stroke-width="3.5"/>
+  <circle cx="97" cy="97" r="15.5" stroke="#FFF0B3" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+  <path d="M88.5 97 L94.2 102.8 L106.2 90.6" stroke="#172B4D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

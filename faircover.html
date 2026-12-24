@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FairCover Documentation — Smart Out-of-Office &amp; Load-Aware Auto-Reassign for Jira</title>
+  <meta name="description" content="User documentation for FairCover on Jira Cloud by OnionKimchi Labs: org-wide 1-click OOO rules, Smart Backup Chain, live open-issue workload cap, OOO cycle breaker, 24h anti-spam comment guard, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/faircover-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (7)</a>
+        <a href="index.html#jira-apps" class="active">Jira Apps</a>
+        <a href="index.html#confluence-apps">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/faircover-icon.svg" alt="FairCover Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-amber">Jira Cloud · Smart OOO</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">FairCover</h1>
+            <p class="hero-lead" style="margin:0;">
+              Smart Out-of-Office &amp; Load-Aware Auto-Reassign for Jira Cloud — with 1-click org-wide rules, Workload Cap, OOO Cycle Breaker, and strict 24-hour Anti-Spam Comments.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>FairCover</strong> on your Jira Cloud site.</li>
+          <li><strong>Set Your Org-Wide OOO Rule Once:</strong> Click <strong>Apps → FairCover Out of Office</strong> in the top Jira navigation bar. Set your start/end dates, hours, and IANA timezone once across your entire Jira Cloud site.</li>
+          <li><strong>Configure Your Smart Backup Chain &amp; Workload Cap:</strong> Add ordered backups (<code>Backup 1 → Backup 2 → Backup 3 → Fallback Queue</code>), set an optional max open-issue cap (e.g., 15 active issues), choose comment visibility (<em>Public</em>, <em>Internal Note Only</em>, or <em>Off</em>), and optionally add per-project exceptions.</li>
+          <li><strong>Test With the Live Dry-Run Simulator:</strong> Click <strong>Simulate Coverage</strong> before leaving to preview each backup's live open-issue load and verify exactly who will cover your tickets.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>Module Title / Events</th>
+                <th>Role in Jira Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:globalPage</code></td>
+                <td><strong>FairCover Out of Office</strong></td>
+                <td>Top Jira Navigation → <strong>Apps → FairCover Out of Office</strong> (route: <code>faircover</code>). Manage org-wide OOO rules, Smart Backup Chains, Workload Caps, Per-Project Overrides, Live Dry-Run Simulator, and Team Handover Audit Log.</td>
+              </tr>
+              <tr>
+                <td><code>jira:issuePanel</code></td>
+                <td><strong>Assignee Availability</strong></td>
+                <td>Inside any Jira issue view (key: <code>faircover-panel</code>). Displays whether the current assignee is Out of Office, their return date, the next eligible low-load backup, and a 1-click <strong>Reassign to Smart Backup Now</strong> button.</td>
+              </tr>
+              <tr>
+                <td><code>trigger</code></td>
+                <td><code>avi:jira:assigned:issue</code>,<br><code>avi:jira:commented:issue</code></td>
+                <td>Event-driven Forge trigger (key: <code>faircover-issue-event</code>) that evaluates OOO rules, resolves the Smart Backup Chain with Workload Cap &amp; Cycle Breaker, and enforces the 24-hour Anti-Spam Comment Guard.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Org-Wide 1-Click OOO Rule + Optional Project Overrides</h3>
+        <p>Eliminate maintaining 20 identical project-level vacation rules. Set one org-wide schedule with IANA timezone precision, and only add a <strong>Per-Project Override</strong> when a specific team (such as Security or Ops) needs a dedicated backup or should opt out of auto-reassignment.</p>
+
+        <h3>2. Smart Backup Chain, Live Workload Cap &amp; Cycle Breaker</h3>
+        <p>Before reassigning any ticket to a backup in your chain (<code>Backup 1 → Backup 2 → Backup 3 → Fallback Queue</code>), FairCover automatically checks:</p>
+        <ul>
+          <li><strong>Also Out of Office?</strong> Skips any teammate who is currently OOO and advances cleanly to the next backup.</li>
+          <li><strong>Overloaded?</strong> Queries live unresolved issue counts via Jira's modern JQL API (<code>POST /rest/api/3/search/jql</code>). If a backup meets or exceeds your configured workload cap (e.g., 15 active issues), FairCover protects them and routes to the next eligible teammate.</li>
+          <li><strong>Circular OOO Loop Breaker (<code>A → B → A</code>):</strong> Detects mutual or multi-hop circular backup chains plus cross-invocation ping-pong loops, breaking them cleanly to your fallback queue (Unassigned or Keep) instead of bouncing tickets endlessly.</li>
+        </ul>
+
+        <h3>3. Strict 24-Hour Anti-Spam Comment Guard</h3>
+        <ul>
+          <li><strong>Hard 1-Comment / Issue / 24h Cap:</strong> Tracks <code>(issueId, accountId, YYYY-MM-DD)</code> in Atlassian Forge KVS with a rolling 24-hour window so busy tickets never get flooded with duplicate OOO replies.</li>
+          <li><strong>Flexible Visibility Modes:</strong> Choose <strong>Public Comment</strong>, <strong>Internal Note Only</strong> (with Jira Service Management internal comment support), or <strong>Comments Off</strong> for silent reassignment.</li>
+          <li><strong>Zero Self-Trigger Loops:</strong> Automatically ignores bots/apps, FairCover's own <code>[FairCover OOO]</code> notices, and comments written by the OOO assignee themselves.</li>
+        </ul>
+
+        <h3>4. Assignee Availability Panel &amp; Team Handover Audit Log</h3>
+        <p>Teammates see assignee availability right on the Jira issue screen, while leads get a complete audit log showing who is away, who covered each ticket, why overloaded or OOO backups were skipped, and every anti-spam decision.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Storage</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads issue assignee details and checks live open-issue counts for backup workload caps via <code>POST /rest/api/3/search/jql</code>.</td>
+              </tr>
+              <tr>
+                <td><code>write:jira-work</code></td>
+                <td>Reassigns eligible issues to the resolved Smart Backup and posts rate-limited OOO notice comments when enabled.</td>
+              </tr>
+              <tr>
+                <td><code>read:jira-user</code></td>
+                <td>Resolves Jira user display names when selecting backup chains, viewing assignee availability, and rendering handover logs.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists OOO rules, per-project overrides, 24h anti-spam guard timestamps, and handover audit logs strictly inside Atlassian Forge KVS (<code>@forge/kvs</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p><strong>Free Forever for teams up to 10 Jira users</strong>, then <strong>$0.50/user/month</strong> — flat, predictable cloud pricing with Org-Wide OOO, Smart Backup Chains, Workload Caps, Cycle Breaker, and Anti-Spam Guard included in every tier.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What happens if every teammate in my backup chain is either OOO or over their workload cap?</summary>
+            <p>FairCover never forces tickets onto an unavailable or overloaded teammate. Instead, it routes cleanly to your chosen fallback behavior (leave Unassigned for team triage or Keep assigned with an OOO notice) and logs the reason in the Handover Audit Log.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can FairCover post internal-only notes on Jira Service Management tickets?</summary>
+            <p>Yes. Set your comment visibility mode to <strong>Internal Note Only</strong> so customers never see internal staff vacation notices, or choose <strong>Comments Off</strong> for silent reassignment.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does FairCover prevent infinite loops if two teammates list each other as backups?</summary>
+            <p>FairCover evaluates the active OOO graph with built-in cycle detection and cross-invocation ping-pong protection, immediately breaking <code>A → B → A</code> loops and falling back safely.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does any vacation schedule or Jira ticket data leave Atlassian Cloud?</summary>
+            <p>Never. FairCover runs 100% natively on Atlassian Forge with zero external egress permissions. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a>.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>FairCover</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy &amp; Security Statement — Forge Lite Suite</title>
-  <meta name="description" content="Atlassian Marketplace Privacy Policy and Security Statement for Worklog Lite, CheckGate, and StatusFlow. 100% Runs on Atlassian Forge with zero external data egress.">
+  <title>Privacy Policy &amp; Security Statement — OnionKimchi Labs</title>
+  <meta name="description" content="Atlassian Marketplace Privacy Policy and Security Statement for all 7 OnionKimchi Labs Forge apps on Jira Cloud and Confluence Cloud. 100% Runs on Atlassian with zero external data egress.">
   <link rel="icon" type="image/svg+xml" href="assets/checkgate-icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,14 +12,13 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">FL</span>
-        <span>Forge Lite Suite</span>
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Apps</a>
-        <a href="worklog-lite.html">Worklog Lite</a>
-        <a href="checkgate.html">CheckGate</a>
-        <a href="statusflow.html">StatusFlow</a>
+        <a href="index.html">All Apps (7)</a>
+        <a href="index.html#jira-apps">Jira Apps</a>
+        <a href="index.html#confluence-apps">Confluence Apps</a>
         <a href="privacy.html" class="active">Privacy &amp; Security</a>
         <a href="terms.html">Terms</a>
         <a href="support.html">Support</a>
@@ -33,10 +32,10 @@
         <span class="badge badge-green">Runs on Atlassian · Zero External Egress</span>
         <h1>Privacy Policy &amp; Security Statement</h1>
         <p class="hero-lead">
-          Applies to <strong>Worklog Lite</strong>, <strong>CheckGate</strong>, and <strong>StatusFlow</strong> for Jira Cloud, published on the Atlassian Marketplace by <span class="placeholder">OnionKimchi Labs</span>.
+          Applies to all 7 Jira Cloud and Confluence Cloud applications published on the Atlassian Marketplace by <strong>OnionKimchi Labs</strong>: <strong>Worklog Lite</strong>, <strong>CheckGate</strong>, <strong>StatusFlow</strong>, <strong>SafeTemplates</strong>, <strong>FairCover</strong>, <strong>TableLite</strong>, and <strong>SignOff Lite</strong>.
         </p>
         <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-          <strong>Effective Date:</strong> <span class="placeholder">December 24, 2026</span> · <strong>Contact:</strong> <span class="placeholder">jungjung21b@gmail.com</span>
+          <strong>Effective Date:</strong> December 24, 2026 · <strong>Contact:</strong> <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a>
         </p>
         <div class="toc">
           <a href="#architecture">1. Zero-Egress Architecture</a>
@@ -54,22 +53,22 @@
     <article class="doc-body">
       <div class="container-doc">
         <div class="callout callout-green">
-          <p><strong>Plain-English Summary:</strong> All three apps run 100% inside Atlassian's Forge cloud platform. We operate <strong>zero external servers</strong>, <strong>zero third-party databases</strong>, and <strong>zero external network egress</strong>. Your Jira issues, worklogs, checklists, status histories, and user profiles never leave Atlassian Cloud.</p>
+          <p><strong>Plain-English Summary:</strong> All 7 OnionKimchi Labs apps run 100% inside Atlassian's Forge cloud platform. We operate <strong>zero external servers</strong>, <strong>zero third-party databases</strong>, and <strong>zero external network egress</strong>. Your Jira issues, worklogs, checklists, templates, OOO schedules, Confluence tables, and approval records never leave Atlassian Cloud.</p>
         </div>
 
         <h2 id="architecture">1. Architecture &amp; "Runs on Atlassian" Guarantee</h2>
         <p>
-          <strong>Worklog Lite</strong>, <strong>CheckGate</strong>, and <strong>StatusFlow</strong> ("the Apps") are built exclusively on the Atlassian Forge platform using the <code>nodejs22.x</code> runtime, native UI Kit (<code>@forge/react</code>), and Atlassian-managed Forge Key-Value Storage (<code>@forge/kvs</code>).
+          <strong>Worklog Lite</strong>, <strong>CheckGate</strong>, <strong>StatusFlow</strong>, <strong>SafeTemplates</strong>, <strong>FairCover</strong> (for Jira Cloud), and <strong>TableLite</strong> and <strong>SignOff Lite</strong> (for Confluence Cloud) ("the Apps") are built exclusively on the Atlassian Forge platform using the <code>nodejs22.x</code> runtime, native UI Kit (<code>@forge/react</code>), and Atlassian-managed Forge Key-Value Storage (<code>@forge/kvs</code>).
         </p>
         <ul>
-          <li><strong>No Vendor-Operated Infrastructure:</strong> Neither compute nor storage is hosted on servers operated by <span class="placeholder">OnionKimchi Labs</span> or any third-party cloud provider outside Atlassian Forge.</li>
-          <li><strong>Zero External Network Egress:</strong> Every app's <code>manifest.yml</code> omits the <code>permissions.external</code> block completely. Atlassian's Forge runtime enforces this boundary technically — the Apps cannot make outbound HTTP calls to external domains.</li>
-          <li><strong>No Telemetry or Tracking:</strong> The Apps do not embed analytics SDKs, advertising trackers, session recorders, or third-party scripts.</li>
+          <li><strong>No Vendor-Operated Infrastructure:</strong> Neither compute nor storage is hosted on servers operated by OnionKimchi Labs or any third-party cloud provider outside Atlassian Forge.</li>
+          <li><strong>Zero External Network Egress:</strong> Every app's <code>manifest.yml</code> omits the <code>permissions.external</code> block completely. Atlassian's Forge runtime enforces this boundary technically — none of the 7 Apps can make outbound HTTP calls to external domains.</li>
+          <li><strong>No Telemetry or Tracking:</strong> The Apps do not embed analytics SDKs, advertising trackers, session recorders, AI data pipelines, or third-party scripts.</li>
         </ul>
 
-        <h2 id="data-collected">2. Data Processed &amp; Stored (Per App)</h2>
+        <h2 id="data-collected">2. Data Processed &amp; Stored (All 7 Apps)</h2>
         <p>
-          The Apps process Jira data solely to deliver their documented features inside your Jira Cloud site. Below is the exact breakdown of what is read transiently in memory versus what is persisted inside Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>):
+          The Apps process Jira Cloud and Confluence Cloud data solely to deliver their documented features inside your Atlassian site. Below is the exact breakdown of what is processed transiently in memory versus persisted inside Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>):
         </p>
 
         <div class="table-wrap">
@@ -84,13 +83,13 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Worklog Lite</strong></td>
+                <td><strong>Worklog Lite</strong><br><small>Jira Cloud</small></td>
                 <td>Jira issues, epics, projects, worklog entries, and user display names returned by Jira REST API v3 to render timesheets, missing-hours checks, and on-demand CSV downloads.</td>
                 <td>Site/project configuration (daily/weekly target hours, working days, billable vs. non-billable project tags) and per-user UI preferences. New worklogs logged via Quick Log are saved directly on the native Jira issue — not in app storage.</td>
                 <td>None beyond Jira's opaque user <code>accountId</code> key for user view preferences. Worklog content stays native in Jira.</td>
               </tr>
               <tr>
-                <td><strong>CheckGate</strong></td>
+                <td><strong>CheckGate</strong><br><small>Jira Cloud</small></td>
                 <td>Issue metadata (issue ID, project key, issue type) required to display checklists, auto-apply project templates on issue creation, and evaluate workflow transitions.</td>
                 <td>
                   <code>issue-checklist:{issueId}</code> (checklist items, sections, mandatory flags, completion state, applied template tracking),<br>
@@ -100,10 +99,34 @@
                 <td>Only the acting user's opaque Atlassian <code>accountId</code> in <code>updatedBy</code> audit metadata. No names, emails, or credentials are stored.</td>
               </tr>
               <tr>
-                <td><strong>StatusFlow</strong></td>
+                <td><strong>StatusFlow</strong><br><small>Jira Cloud</small></td>
                 <td>Jira issues and issue changelogs (status transition timestamps) queried on demand to calculate Time in Status, Cycle/Lead Time percentiles, bottlenecks, stalled alerts, and CSV exports.</td>
                 <td>Only per-project analytics configuration (working days, work start/end hours, UTC offset, Cycle Start/Done/excluded status names, stalled threshold, and query limits). <strong>Issue data and changelogs are never persisted.</strong></td>
                 <td><strong>None.</strong> StatusFlow stores zero user-level or issue-level PII.</td>
+              </tr>
+              <tr>
+                <td><strong>SafeTemplates</strong><br><small>Jira Cloud</small></td>
+                <td>Live project <code>createmeta</code>, user permissions, link types, and existing issue descriptions queried during Pre-Flight Dry-Run and Safe Append operations.</td>
+                <td>Project hierarchy templates (<code>project-templates:{projectKey}</code>) and recent batch execution run ledgers (with a 200 KiB payload safeguard). Created issues live natively in Jira.</td>
+                <td>Only opaque Atlassian <code>accountId</code> metadata if referenced in run ledgers or template authorship. No emails or external credentials.</td>
+              </tr>
+              <tr>
+                <td><strong>FairCover</strong><br><small>Jira Cloud</small></td>
+                <td>Issue assignment/comment event payloads, live backup open-issue counts queried via Jira JQL, and user display names resolved at render time.</td>
+                <td>User org-wide OOO schedules (dates, hours, IANA timezone, backup chain, workload cap, comment mode), per-project overrides, 24-hour anti-spam guard keys <code>(issueId, accountId, YYYY-MM-DD)</code>, and handover audit log entries.</td>
+                <td>Opaque Atlassian <code>accountId</code> identifiers for OOO users and backup chains, plus user-authored OOO notice messages. No emails or passwords.</td>
+              </tr>
+              <tr>
+                <td><strong>TableLite</strong><br><small>Confluence Cloud</small></td>
+                <td>Confluence page tables parsed from ADF or Storage HTML via Confluence REST API v2 to run live in-memory filtering, sorting, aggregations, and on-demand CSV export.</td>
+                <td>Lightweight macro view presets keyed per <code>{pageId}:{macroId}</code> (selected table index, filter rules, sort column, summary metric). <strong>Table cell data is never persisted.</strong></td>
+                <td><strong>None.</strong> TableLite stores zero user-level or table-content PII.</td>
+              </tr>
+              <tr>
+                <td><strong>SignOff Lite</strong><br><small>Confluence Cloud</small></td>
+                <td>Confluence page ID, title, version number, minor-edit flags, and user display names resolved when rendering approvals and Space Audit Dashboards.</td>
+                <td>Per-page approval records, space page indexes, space Minor-Edit Grace policies, and cryptographically chained SHA-256 audit ledger entries (timestamps, actor <code>accountId</code>, page version, action, optional justification, hash links). <strong>Page body content is never stored.</strong></td>
+                <td>Opaque Atlassian <code>accountId</code> of submitters/approvers and any voluntary sign-off notes needed for compliance audit trails.</td>
               </tr>
             </tbody>
           </table>
@@ -111,11 +134,11 @@
 
         <h3>Support Communications &amp; Marketplace Billing</h3>
         <p>
-          If you contact us directly via email or our support channel, we receive only the information you voluntarily provide (such as your name, email address, and issue description) solely to resolve your support request. Subscription billing, invoicing, and payment processing are managed exclusively by Atlassian through the Atlassian Marketplace; we never see or store credit card or payment details.
+          If you contact us directly via email, we receive only the information you voluntarily provide (such as your name, email address, and issue description) solely to resolve your support request. Subscription billing, invoicing, and payment processing are managed exclusively by Atlassian through the Atlassian Marketplace; OnionKimchi Labs never sees or stores credit card or payment details.
         </p>
 
-        <h2 id="scopes">3. Atlassian Forge Permission Scopes</h2>
-        <p>Each app requests only the minimum OAuth 2.0 Forge scopes required for its core functionality:</p>
+        <h2 id="scopes">3. Atlassian Forge Permission Scopes (All 7 Apps)</h2>
+        <p>Each app requests only the minimum OAuth 2.0 Forge scopes required for its core functionality, with zero external egress permissions:</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -139,7 +162,27 @@
               <tr>
                 <td><strong>StatusFlow</strong></td>
                 <td><code>read:jira-work</code>, <code>storage:app</code></td>
-                <td>Strictly read-only access to Jira issues and changelogs; save per-project business hours and bottleneck configuration in Forge KVS. Cannot create, edit, or delete Jira issues.</td>
+                <td>Strictly read-only access to Jira issues and changelogs; save per-project business hours and bottleneck configuration in Forge KVS. Cannot modify Jira issues.</td>
+              </tr>
+              <tr>
+                <td><strong>SafeTemplates</strong></td>
+                <td><code>read:jira-work</code>, <code>write:jira-work</code>, <code>storage:app</code></td>
+                <td>Read project <code>createmeta</code>, permissions, link types, and descriptions for Pre-Flight Dry-Run; create validated hierarchies, wire links, and perform Safe Append; save templates &amp; ledgers in Forge KVS.</td>
+              </tr>
+              <tr>
+                <td><strong>FairCover</strong></td>
+                <td><code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, <code>storage:app</code></td>
+                <td>Read issue assignees and live backup open-issue counts; reassign eligible issues and post anti-spam-guarded OOO comments; resolve user labels; save OOO rules, overrides, 24h guards, and handover logs in Forge KVS.</td>
+              </tr>
+              <tr>
+                <td><strong>TableLite</strong></td>
+                <td><code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>storage:app</code></td>
+                <td>Strictly read-only access to Confluence pages and spaces via REST API v2 (<code>asUser()</code>); persist macro view presets in Forge KVS. Cannot modify Confluence pages.</td>
+              </tr>
+              <tr>
+                <td><strong>SignOff Lite</strong></td>
+                <td><code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-user</code>, <code>storage:app</code></td>
+                <td>Read page version/minor-edit metadata, space metadata, and Confluence user display names; persist page approval states, space policies, and SHA-256 audit chains in Forge KVS. Cannot modify page body content.</td>
               </tr>
             </tbody>
           </table>
@@ -147,26 +190,26 @@
 
         <h2 id="residency">4. Data Residency, Encryption &amp; Application Security</h2>
         <ul>
-          <li><strong>Data Residency Inheritance:</strong> Because all app storage uses Atlassian-managed Forge Key-Value Storage (<code>@forge/kvs</code>) with zero external egress, customer data automatically inherits the Atlassian Cloud data residency region pinned for your Jira Cloud site.</li>
+          <li><strong>Data Residency Inheritance:</strong> Because all 7 apps store data exclusively in Atlassian-managed Forge Key-Value Storage (<code>@forge/kvs</code>) with zero external egress, customer data automatically inherits the Atlassian Cloud data residency region pinned for your Jira Cloud or Confluence Cloud site.</li>
           <li><strong>Encryption in Transit &amp; at Rest:</strong> All data in transit and at rest inside Forge compute and Forge KVS is encrypted and managed by Atlassian under Atlassian's Cloud Security &amp; Trust architecture (including Atlassian's SOC 2 Type II and ISO 27001 controls).</li>
-          <li><strong>Jira Permission Enforcement:</strong> User-initiated Jira API calls execute via <code>api.asUser().requestJira(...)</code>, strictly enforcing each signed-in user's native Jira project and issue permissions.</li>
-          <li><strong>CSV Formula Injection Protection:</strong> Both Worklog Lite and StatusFlow neutralize OWASP-flagged leading characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code>) prior to RFC 4180 CSV export to protect users opening exports in Microsoft Excel or Google Sheets.</li>
-          <li><strong>Input Validation &amp; Payload Caps:</strong> All inputs are validated and sanitized before storage or JQL execution; CheckGate enforces per-key size guards safely below Forge KVS storage limits.</li>
+          <li><strong>Native Permission Enforcement:</strong> User-initiated Jira and Confluence API calls execute via <code>api.asUser()</code>, strictly enforcing each signed-in user's native project, issue, space, and page permissions.</li>
+          <li><strong>CSV Formula Injection Protection:</strong> All CSV-exporting apps (Worklog Lite, StatusFlow, TableLite, and SignOff Lite) neutralize OWASP-flagged leading characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code>) prior to RFC 4180 serialization to protect users opening exports in Microsoft Excel or Google Sheets.</li>
+          <li><strong>Cryptographic Integrity &amp; Input Guards:</strong> SignOff Lite chains audit events with deterministic SHA-256 hashing; all apps validate and sanitize inputs before storage or JQL execution and enforce payload caps safely below Forge KVS per-key limits.</li>
         </ul>
 
         <h2 id="subprocessors">5. Subprocessors, Cookies &amp; Third-Party Sharing</h2>
         <p>
-          <strong>Subprocessors:</strong> Atlassian Pty Ltd / Atlassian US, Inc. (as the operator of the Atlassian Forge hosting and storage platform) is the sole infrastructure provider processing in-app data. We do not sell, rent, or transfer customer data to any third-party marketing, analytics, or AI vendor.
+          <strong>Subprocessors:</strong> Atlassian Pty Ltd / Atlassian US, Inc. (as the operator of the Atlassian Forge hosting and storage platform) is the sole infrastructure provider processing in-app data. OnionKimchi Labs does not sell, rent, or transfer customer data to any third-party marketing, analytics, or AI vendor.
         </p>
         <p>
-          <strong>Cookies:</strong> The Apps run natively inside Jira Cloud using Forge UI Kit and do not set any custom tracking or advertising cookies. This static documentation site sets zero cookies and loads zero third-party scripts.
+          <strong>Cookies:</strong> All 7 Apps run natively inside Jira Cloud or Confluence Cloud using Forge UI Kit and do not set any custom tracking or advertising cookies. This static documentation site sets zero cookies and loads zero third-party scripts.
         </p>
 
         <h2 id="retention">6. Data Retention &amp; Deletion Upon Uninstall</h2>
         <ul>
-          <li><strong>In-App Deletion:</strong> Users and project administrators can delete checklists, templates, or reset project settings directly inside the app interface at any time, which immediately removes the corresponding records from Forge KVS.</li>
-          <li><strong>App Uninstallation:</strong> When a Jira administrator uninstalls any of the Apps, the app immediately loses all access to your Jira Cloud site, and Forge-hosted app storage is scheduled for deletion in accordance with Atlassian Forge's standard data retention and uninstallation lifecycle policies.</li>
-          <li><strong>No Data Lock-In:</strong> Worklogs created through Worklog Lite are native Jira worklogs and remain intact on your Jira issues even after uninstall. CheckGate checklists can be exported to standard Markdown at any time.</li>
+          <li><strong>In-App Deletion:</strong> Users and administrators can delete checklists, templates, OOO rules, saved macro presets, or reset project/space settings directly inside the app interface at any time, immediately removing the corresponding records from Forge KVS.</li>
+          <li><strong>App Uninstallation:</strong> When a Jira or Confluence administrator uninstalls any of the Apps, the app immediately loses all access to your Atlassian Cloud site, and Forge-hosted app storage is scheduled for deletion in accordance with Atlassian Forge's standard data retention and uninstallation lifecycle policies.</li>
+          <li><strong>No Data Lock-In:</strong> Worklogs (Worklog Lite) and created hierarchies (SafeTemplates) are native Jira records; Confluence tables (TableLite) remain standard native tables; CheckGate checklists export to Markdown; SignOff Lite audit chains export to CSV.</li>
           <li><strong>Support Emails:</strong> Direct support correspondence is retained only as long as necessary to resolve your ticket and comply with legal obligations, and will be deleted upon verified request.</li>
         </ul>
 
@@ -175,9 +218,9 @@
           Depending on your jurisdiction, you have the right to request access to, correction of, portability of, or deletion of personal data, as well as the right to restrict or object to processing.
         </p>
         <ul>
-          <li><strong>In-App Jira Data:</strong> Because we have no direct access to your Atlassian Forge KVS tenant data and never export it to vendor servers, your organization's Jira Cloud Administrator remains the primary Data Controller with full control over user access, data export, and app uninstallation.</li>
-          <li><strong>No Sale or Sharing of Personal Information (CCPA/CPRA):</strong> We do not "sell" or "share" personal information as defined under the California Consumer Privacy Act (CCPA/CPRA).</li>
-          <li><strong>Exercising Rights:</strong> To submit a privacy request regarding any support correspondence or to request assistance with a data protection assessment, email <span class="placeholder">jungjung21b@gmail.com</span>. We respond to verified requests within 30 days.</li>
+          <li><strong>In-App Atlassian Data:</strong> Because OnionKimchi Labs has no direct access to your Atlassian Forge KVS tenant data and never exports it to vendor servers, your organization's Atlassian Cloud Administrator remains the primary Data Controller with full control over user access, data export, and app uninstallation.</li>
+          <li><strong>No Sale or Sharing of Personal Information (CCPA/CPRA):</strong> OnionKimchi Labs does not "sell" or "share" personal information as defined under the California Consumer Privacy Act (CCPA/CPRA).</li>
+          <li><strong>Exercising Rights:</strong> To submit a privacy request regarding support correspondence or request assistance with a data protection assessment, email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a>. We respond to verified requests within 30 days.</li>
         </ul>
 
         <h2 id="contact">8. Changes &amp; Contact Information</h2>
@@ -187,8 +230,8 @@
         <div class="callout callout-blue">
           <p>
             <strong>Privacy &amp; Security Contact:</strong><br>
-            Vendor: <span class="placeholder">OnionKimchi Labs</span><br>
-            Email: <span class="placeholder">jungjung21b@gmail.com</span><br>
+            Vendor: OnionKimchi Labs<br>
+            Email: <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a><br>
             Security Questionnaire &amp; VRA Answers: <a href="support.html#security-questionnaire">View Support &amp; Security FAQ</a>
           </p>
         </div>
@@ -199,16 +242,20 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Forge Lite Suite</strong> — Runs on Atlassian Apps for Jira Cloud
+        <strong>OnionKimchi Labs</strong> — Runs on Atlassian Apps for Jira &amp; Confluence Cloud
         <p class="footer-note">
-          Published by <span class="placeholder">OnionKimchi Labs</span> · Support: <span class="placeholder">jungjung21b@gmail.com</span>
+          Published by OnionKimchi Labs · Support: <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a>
         </p>
       </div>
       <div class="footer-links">
-        <a href="index.html">Apps</a>
+        <a href="index.html">All Apps</a>
         <a href="worklog-lite.html">Worklog Lite</a>
         <a href="checkgate.html">CheckGate</a>
         <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
         <a href="terms.html">EULA / Terms</a>
         <a href="support.html">Support</a>
       </div>

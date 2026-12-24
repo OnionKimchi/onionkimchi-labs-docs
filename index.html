@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forge Lite Suite — Runs on Atlassian Apps for Jira Cloud</title>
-  <meta name="description" content="Lightweight, affordable, 100% Runs on Atlassian Forge apps for Jira Cloud: Worklog Lite, CheckGate, and StatusFlow. Zero external servers, zero data egress.">
+  <title>OnionKimchi Labs — Runs on Atlassian Apps for Jira &amp; Confluence Cloud</title>
+  <meta name="description" content="Seven lightweight, affordable, 100% Runs on Atlassian Forge apps for Jira Cloud and Confluence Cloud by OnionKimchi Labs: Worklog Lite, CheckGate, StatusFlow, SafeTemplates, FairCover, TableLite, and SignOff Lite.">
   <link rel="icon" type="image/svg+xml" href="assets/worklog-lite-icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,14 +12,13 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">FL</span>
-        <span>Forge Lite Suite</span>
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html" class="active">Apps</a>
-        <a href="worklog-lite.html">Worklog Lite</a>
-        <a href="checkgate.html">CheckGate</a>
-        <a href="statusflow.html">StatusFlow</a>
+        <a href="index.html" class="active">All Apps (7)</a>
+        <a href="#jira-apps">Jira Apps</a>
+        <a href="#confluence-apps">Confluence Apps</a>
         <a href="privacy.html">Privacy &amp; Security</a>
         <a href="terms.html">Terms</a>
         <a href="support.html">Support</a>
@@ -31,29 +30,34 @@
     <section class="hero">
       <div class="container">
         <span class="badge badge-green">✓ 100% Runs on Atlassian · Zero External Egress</span>
-        <h1>Fast, Focused Jira Cloud Apps.<br>No External Servers. No Enterprise Bloat.</h1>
+        <h1>7 Fast, Focused Apps for Jira &amp; Confluence Cloud.<br>No External Servers. No Enterprise Bloat.</h1>
         <p class="hero-lead">
-          Three purpose-built Jira Cloud apps engineered natively on <strong>Atlassian Forge</strong>.
-          Every app keeps your Jira data 100% inside Atlassian's cloud infrastructure, loads natively in UI Kit,
+          Purpose-built Atlassian Cloud apps engineered natively on <strong>Atlassian Forge</strong> by <strong>OnionKimchi Labs</strong>.
+          Every app keeps your Jira and Confluence data 100% inside Atlassian's cloud infrastructure, loads natively in UI Kit,
           and starts <strong>Free Forever for teams up to 10 users</strong>.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#apps">Explore All 3 Apps</a>
-          <a class="btn btn-secondary" href="privacy.html">Security &amp; Privacy Statement</a>
+          <a class="btn btn-primary" href="#jira-apps">Jira Cloud Apps (5)</a>
+          <a class="btn btn-primary" href="#confluence-apps">Confluence Cloud Apps (2)</a>
+          <a class="btn btn-secondary" href="privacy.html">Privacy &amp; Security</a>
           <a class="btn btn-secondary" href="support.html#security-questionnaire">Enterprise Security FAQ</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="apps">
+    <!-- Jira Cloud Apps (5) -->
+    <section class="section" id="jira-apps">
       <div class="container">
-        <h2 class="section-title">Our Jira Cloud App Suite</h2>
+        <div style="margin-bottom:10px;">
+          <span class="badge badge-blue">Jira Cloud · 5 Apps</span>
+        </div>
+        <h2 class="section-title">Jira Cloud App Suite</h2>
         <p class="section-subtitle">
-          Built around the focused 20% of daily workflow capabilities that solve 80% of engineering, product, and delivery team needs — at a fraction of heavyweight suite pricing.
+          Focused, high-reliability Jira Cloud apps built around the essential 20% of daily engineering, QA, and delivery workflows that solve 80% of team needs — at a fraction of legacy suite pricing.
         </p>
 
         <div class="grid-3">
-          <!-- Worklog Lite -->
+          <!-- 1. Worklog Lite -->
           <article class="card">
             <div class="app-card-top">
               <img class="app-card-icon" src="assets/worklog-lite-icon.svg" alt="Worklog Lite app icon" width="56" height="56">
@@ -81,7 +85,7 @@
             </div>
           </article>
 
-          <!-- CheckGate -->
+          <!-- 2. CheckGate -->
           <article class="card">
             <div class="app-card-top">
               <img class="app-card-icon" src="assets/checkgate-icon.svg" alt="CheckGate app icon" width="56" height="56">
@@ -109,7 +113,7 @@
             </div>
           </article>
 
-          <!-- StatusFlow -->
+          <!-- 3. StatusFlow -->
           <article class="card">
             <div class="app-card-top">
               <img class="app-card-icon" src="assets/statusflow-icon.svg" alt="StatusFlow app icon" width="56" height="56">
@@ -136,43 +140,170 @@
               <a class="btn btn-primary" href="statusflow.html">Read Docs</a>
             </div>
           </article>
+
+          <!-- 4. SafeTemplates -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/safetemplates-icon.svg" alt="SafeTemplates app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">SafeTemplates</h3>
+                <p class="app-card-sub">Dry-Run Issue &amp; Epic Hierarchy Templates</p>
+              </div>
+            </div>
+            <p>
+              Validate Epic, Story &amp; Sub-task templates against live Jira <code>createmeta</code> before creating a single ticket — with a strict Zero-Overwrite Guarantee.
+            </p>
+            <ul class="feature-list">
+              <li>Pre-Flight Dry-Run validator (zero orphan tickets)</li>
+              <li>Zero-Overwrite Safe Append on existing issues</li>
+              <li>Deterministic sequential Epic → Story → Sub-task order</li>
+              <li>Dynamic <code>{{variable}}</code> &amp; <code>{{today+7d}}</code> date math</li>
+              <li>Clickable Execution Ledger &amp; Run History</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.50/user/mo
+              </div>
+              <a class="btn btn-primary" href="safetemplates.html">Read Docs</a>
+            </div>
+          </article>
+
+          <!-- 5. FairCover -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/faircover-icon.svg" alt="FairCover app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">FairCover</h3>
+                <p class="app-card-sub">Smart Out-of-Office &amp; Auto-Reassign</p>
+              </div>
+            </div>
+            <p>
+              1-click org-wide Out-of-Office rules with a load-aware Smart Backup Chain, OOO cycle breaker, and hard 24-hour anti-spam comment guard.
+            </p>
+            <ul class="feature-list">
+              <li>Org-wide OOO schedule + per-project overrides</li>
+              <li>Smart Backup Chain skips OOO &amp; overloaded backups</li>
+              <li>Live JQL open-issue Workload Cap &amp; Dry-Run Simulator</li>
+              <li>Circular OOO loop breaker (<code>A → B → A</code>)</li>
+              <li>Strict 1-comment / issue / 24h anti-spam guard</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.50/user/mo
+              </div>
+              <a class="btn btn-primary" href="faircover.html">Read Docs</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="runs-on-atlassian">
+    <!-- Confluence Cloud Apps (2) -->
+    <section class="section section-alt" id="confluence-apps">
+      <div class="container">
+        <div style="margin-bottom:10px;">
+          <span class="badge badge-purple">Confluence Cloud · 2 Apps</span>
+        </div>
+        <h2 class="section-title">Confluence Cloud App Suite</h2>
+        <p class="section-subtitle">
+          Instant, native Forge UI Kit apps for Confluence Cloud — eliminating laggy iframes, nested macro wrapper syntax, and rigid document approval resets.
+        </p>
+
+        <div class="grid-2">
+          <!-- 6. TableLite -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/tablelite-icon.svg" alt="TableLite app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">TableLite</h3>
+                <p class="app-card-sub">Fast Table Filter, Aggregator &amp; CSV Export</p>
+              </div>
+            </div>
+            <p>
+              Filter, sort, summarize (Sum, Avg, Min, Max, Count), and export any standard Confluence table instantly — one zero-lag macro with zero nested macro syntax.
+            </p>
+            <ul class="feature-list">
+              <li>Read-only Confluence scopes (zero content writes)</li>
+              <li>Zero nested macros — reads standard Confluence tables directly</li>
+              <li>Smart currency, percentage, number &amp; date sorting/filtering</li>
+              <li>Live Sum/Avg/Min/Max KPI cards &amp; saved macro presets</li>
+              <li>Space Explorer + formula-safe RFC 4180 CSV export</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.50/user/mo
+              </div>
+              <a class="btn btn-primary" href="tablelite.html">Read Docs</a>
+            </div>
+          </article>
+
+          <!-- 7. SignOff Lite -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/signoff-lite-icon.svg" alt="SignOff Lite app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">SignOff Lite</h3>
+                <p class="app-card-sub">Smart Page Approvals &amp; SHA-256 Audit Trail</p>
+              </div>
+            </div>
+            <p>
+              Native Confluence electronic approvals with <strong>Minor-Edit Grace Mode</strong> so typo fixes stop nuking sign-off cycles — backed by a SHA-256 tamper-evident audit chain.
+            </p>
+            <ul class="feature-list">
+              <li>Minor-Edit Grace Mode preserves sign-offs on typo fixes</li>
+              <li>Native Content Byline badge &amp; N-of-M approver quorum</li>
+              <li>Live-verified SHA-256 tamper-evident audit chain</li>
+              <li>Space Audit Dashboard with configurable space policies</li>
+              <li>ISO 27001 / SOC 2 formula-safe Auditor CSV export</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.50/user/mo
+              </div>
+              <a class="btn btn-primary" href="signoff-lite.html">Read Docs</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="runs-on-atlassian">
       <div class="container">
         <h2 class="section-title">Why "Runs on Atlassian" Matters for Security Reviews</h2>
         <p class="section-subtitle">
-          Every app in this suite is built exclusively on Atlassian Forge (<code>nodejs22.x</code>, native UI Kit, and <code>@forge/kvs</code>) with zero external network permissions in <code>manifest.yml</code>.
+          All 7 OnionKimchi Labs apps are built exclusively on Atlassian Forge (<code>nodejs22.x</code>, native UI Kit, and <code>@forge/kvs</code>) with zero external network permissions in <code>manifest.yml</code>.
         </p>
 
         <div class="trust-grid">
           <div class="trust-item">
             <strong>Zero External Egress</strong>
-            <span>No <code>permissions.external</code> block in any app manifest. Customer data never leaves Atlassian Cloud.</span>
+            <span>No <code>permissions.external</code> block in any of our 7 app manifests. Customer data never leaves Atlassian Cloud.</span>
           </div>
           <div class="trust-item">
             <strong>Atlassian-Hosted Storage</strong>
-            <span>Configuration and app data persist solely in Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>), inheriting Jira Data Residency.</span>
+            <span>App settings and records persist solely in Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>), inheriting your Cloud Data Residency.</span>
           </div>
           <div class="trust-item">
             <strong>Native Permission Respect</strong>
-            <span>Jira API queries run via <code>api.asUser()</code> so users only access projects and issues they are already authorized to see.</span>
+            <span>User-driven Jira &amp; Confluence REST calls run via <code>api.asUser()</code>, strictly enforcing existing project, issue, and space permissions.</span>
           </div>
           <div class="trust-item">
             <strong>Least-Privilege Scopes</strong>
-            <span>No admin scopes, no third-party analytics, and no tracking scripts — simplifying enterprise Vendor Risk Assessments (VRA).</span>
+            <span>No admin scopes, no third-party analytics, and no tracking scripts — streamlining enterprise Vendor Risk Assessments (VRA).</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pricing">
+    <section class="section section-alt" id="pricing">
       <div class="container">
-        <h2 class="section-title">Simple, Transparent Pricing Across All 3 Apps</h2>
+        <h2 class="section-title">Simple, Transparent Pricing Across All 7 Apps</h2>
         <p class="section-subtitle">
-          Every plan includes 100% of features — including the <strong>Free Forever tier for teams up to 10 Jira users</strong>. Billing and subscriptions are handled securely through the Atlassian Marketplace.
+          Every plan includes 100% of features — including the <strong>Free Forever tier for teams up to 10 users</strong>. Billing and subscriptions are handled securely through the Atlassian Marketplace.
         </p>
 
         <div class="table-wrap">
@@ -180,36 +311,68 @@
             <thead>
               <tr>
                 <th>App</th>
+                <th>Product</th>
                 <th>1–10 Users</th>
-                <th>11–100 Users (Monthly)</th>
-                <th>Annual Billing</th>
-                <th>Jira Scopes</th>
+                <th>Paid Tier (Starting)</th>
+                <th>Declared Forge Scopes</th>
                 <th>External Egress</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong><a href="worklog-lite.html">Worklog Lite</a></strong></td>
+                <td>Jira Cloud</td>
                 <td><span class="badge badge-green">Free</span></td>
                 <td>$0.60 / user / mo<br><small>Volume discounts down to $0.25</small></td>
-                <td>2 months free<br><small>$6.00/user/yr (11–100)</small></td>
                 <td><code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, <code>storage:app</code></td>
                 <td><strong>None</strong></td>
               </tr>
               <tr>
                 <td><strong><a href="checkgate.html">CheckGate</a></strong></td>
+                <td>Jira Cloud</td>
                 <td><span class="badge badge-green">Free</span></td>
                 <td>$0.50 / user / mo<br><small>Volume discounts down to $0.30</small></td>
-                <td>2 months free<br><small>$5.00/user/yr (11–100)</small></td>
                 <td><code>read:jira-work</code>, <code>write:jira-work</code>, <code>storage:app</code></td>
                 <td><strong>None</strong></td>
               </tr>
               <tr>
                 <td><strong><a href="statusflow.html">StatusFlow</a></strong></td>
+                <td>Jira Cloud</td>
                 <td><span class="badge badge-green">Free</span></td>
                 <td>$0.50 / user / mo<br><small>Volume discounts down to $0.25</small></td>
-                <td>Save ~17%<br><small>$5.00/user/yr (11–100)</small></td>
                 <td><code>read:jira-work</code>, <code>storage:app</code> (Read-Only)</td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
+                <td><strong><a href="safetemplates.html">SafeTemplates</a></strong></td>
+                <td>Jira Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>~$0.50 / user / mo<br><small>Flat, predictable team pricing</small></td>
+                <td><code>read:jira-work</code>, <code>write:jira-work</code>, <code>storage:app</code></td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
+                <td><strong><a href="faircover.html">FairCover</a></strong></td>
+                <td>Jira Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>$0.50 / user / mo<br><small>Flat, predictable team pricing</small></td>
+                <td><code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, <code>storage:app</code></td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
+                <td><strong><a href="tablelite.html">TableLite</a></strong></td>
+                <td>Confluence Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>~$0.50 / user / mo<br><small>Flat, predictable team pricing</small></td>
+                <td><code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>storage:app</code> (Read-Only)</td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
+                <td><strong><a href="signoff-lite.html">SignOff Lite</a></strong></td>
+                <td>Confluence Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>~$0.50 / user / mo<br><small>Flat, predictable team pricing</small></td>
+                <td><code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-user</code>, <code>storage:app</code></td>
                 <td><strong>None</strong></td>
               </tr>
             </tbody>
@@ -222,16 +385,20 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Forge Lite Suite</strong> — Runs on Atlassian Apps for Jira Cloud
+        <strong>OnionKimchi Labs</strong> — Runs on Atlassian Apps for Jira &amp; Confluence Cloud
         <p class="footer-note">
-          Published by <span class="placeholder">OnionKimchi Labs</span> · Support: <span class="placeholder">jungjung21b@gmail.com</span><br>
-          Jira and Atlassian Forge are trademarks of Atlassian Pty Ltd.
+          Support &amp; Security: <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a><br>
+          Jira, Confluence, and Atlassian Forge are trademarks of Atlassian Pty Ltd.
         </p>
       </div>
       <div class="footer-links">
         <a href="worklog-lite.html">Worklog Lite</a>
         <a href="checkgate.html">CheckGate</a>
         <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
         <a href="privacy.html">Privacy &amp; Security</a>
         <a href="terms.html">EULA / Terms</a>
         <a href="support.html">Support</a>

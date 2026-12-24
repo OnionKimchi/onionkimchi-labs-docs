@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignOff Lite Documentation — Smart Page Approvals &amp; SHA-256 Audit Trail for Confluence</title>
+  <meta name="description" content="User documentation for SignOff Lite on Confluence Cloud by OnionKimchi Labs: Minor-Edit Grace Mode, electronic sign-off quorum, SHA-256 tamper-evident audit chain, auditor CSV export, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/signoff-lite-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (7)</a>
+        <a href="index.html#jira-apps">Jira Apps</a>
+        <a href="index.html#confluence-apps" class="active">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/signoff-lite-icon.svg" alt="SignOff Lite Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-green">Runs on Atlassian</span>
+              <span class="badge badge-purple">Confluence Cloud · ISO 27001 / SOC 2 Ready</span>
+              <span class="badge badge-blue">Zero External Egress</span>
+              <span class="badge badge-teal">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">SignOff Lite</h1>
+            <p class="hero-lead" style="margin:0;">
+              Smart Electronic Page Approvals for Confluence Cloud with <strong>Minor-Edit Grace Mode</strong> and a live-verified <strong>SHA-256 Tamper-Evident Audit Trail</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Confluence Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>SignOff Lite</strong> on your Confluence Cloud site.</li>
+          <li><strong>Configure Space Policy (Optional):</strong> Open <strong>SignOff Audit Dashboard</strong> in your Confluence space sidebar to configure <strong>Minor-Edit Grace Mode</strong> (on/off, custom version keywords like <code>[minor]</code> / <code>[typo]</code>, optional consecutive minor-edit cap) and whether sign-off notes are required.</li>
+          <li><strong>Submit a Page for Sign-Off:</strong> Open any Confluence page and click <strong>SignOff Approval</strong> right under the page title (Content Byline). Assign approvers, choose <strong>All Approvers</strong> or an <strong>N-of-M Quorum</strong> (e.g., 2 of 3), and submit for review.</li>
+          <li><strong>Sign Off &amp; Export Audit Evidence:</strong> Approvers sign off or reject with one click. At audit time, export the <strong>Space Compliance Summary</strong> or <strong>Full SHA-256 Audit Ledger</strong> as a formula-safe CSV from the Space Audit Dashboard.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Confluence Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>Module Title / Event</th>
+                <th>Role in Confluence Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>confluence:contentBylineItem</code></td>
+                <td><strong>SignOff Approval</strong></td>
+                <td>Native byline item right under every page title (key: <code>signoff-byline</code>). Shows live status (<code>Approved</code>, <code>In Review</code>, <code>Needs Re-Approval</code>, <code>Rejected</code>, <code>Draft</code>), approver quorum, electronic sign-off controls, and page SHA-256 history.</td>
+              </tr>
+              <tr>
+                <td><code>confluence:spacePage</code></td>
+                <td><strong>SignOff Audit Dashboard</strong></td>
+                <td>Space-level compliance console (route: <code>signoff-audit</code>) displaying approval statuses across pages, Minor-Edit Grace metrics, live SHA-256 chain integrity verification, space policy settings, and Auditor CSV exports.</td>
+              </tr>
+              <tr>
+                <td><code>trigger</code></td>
+                <td><code>avi:confluence:updated:page</code></td>
+                <td>Idempotent Forge event listener (key: <code>signoff-page-updated</code>) that evaluates every saved page version against Minor-Edit Grace Mode — preserving approvals on minor typo fixes and automatically invalidating approvals on major edits.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Minor-Edit Grace Mode (Stop Typo Fixes From Resetting Approvals)</h3>
+        <ul>
+          <li><strong>Preserve Approvals on Typos:</strong> When an author saves a page with Confluence's <strong>Minor edit</strong> option checked (or includes configurable tags such as <code>[minor]</code> or <code>[typo]</code> in the version message), SignOff Lite keeps existing approvals valid and appends an explicit audit record (e.g., <code>Minor edit v4 -&gt; v5 under grace policy</code>).</li>
+          <li><strong>Automatic Re-Approval on Major Changes:</strong> Substantive edits — or revisions tagged <code>[major]</code> / <code>[policy]</code> — automatically invalidate prior sign-offs and transition the page to <strong>Needs Re-Approval</strong>.</li>
+          <li><strong>Auditor Guardrails:</strong> Space administrators can disable Minor-Edit Grace Mode for strict spaces or set a consecutive minor-edit cap (e.g., max 5 minor edits before requiring fresh sign-off).</li>
+        </ul>
+
+        <h3>2. Flexible Multi-Approver Electronic Sign-Off</h3>
+        <p>Assign one or multiple Confluence approvers per page and select either <strong>All assigned approvers</strong> or an <strong>N-of-M Quorum</strong> (for example, any 2 of 3 Engineering/Security leads). Enforce optional or mandatory justification notes per space for SOPs, runbooks, and compliance policies.</p>
+
+        <h3>3. SHA-256 Tamper-Evident Audit Chain</h3>
+        <p>Every review submission, electronic approval, rejection, Minor-Edit Grace preservation, and major-change invalidation is deterministically hashed and cryptographically chained using <strong>SHA-256</strong> inside Atlassian Forge Storage (<code>@forge/kvs</code>). Built-in live chain integrity verification flags any missing sequence or modification immediately.</p>
+
+        <h3>4. Space Audit Dashboard &amp; Formula-Safe Auditor CSV Export</h3>
+        <p>Filter all tracked pages in a space by approval status and export either the <strong>Space Compliance Summary</strong> or the <strong>Full SHA-256 Audit Ledger</strong> as RFC 4180 CSV (with UTF-8 BOM for Excel and OWASP formula-injection neutralization for leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, and CR characters) — ready for ISO 27001, SOC 2, or HIPAA audits.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Storage</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:page:confluence</code></td>
+                <td>Reads page ID, title, version number, and minor-edit version metadata to track approvals and reconcile updates.</td>
+              </tr>
+              <tr>
+                <td><code>read:space:confluence</code></td>
+                <td>Reads space metadata for the <strong>SignOff Audit Dashboard</strong> and space-level compliance filtering.</td>
+              </tr>
+              <tr>
+                <td><code>read:confluence-user</code></td>
+                <td>Resolves Confluence user display names when selecting approvers and rendering audit trails.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists page approval records, space page indexes, space Minor-Edit Grace policies, and SHA-256 audit chains inside Atlassian Forge KVS (<code>@forge/kvs</code>). Page body text is never copied or stored.</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Transparent Pricing</h2>
+        <p><strong>Free Forever for teams up to 10 Confluence users</strong>, then <strong>~$0.50/user/month</strong> — a fraction of legacy enterprise document-management suites, with Minor-Edit Grace Mode, SHA-256 audit chaining, and Auditor CSV exports included in every tier.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Can Minor-Edit Grace Mode be turned off for regulated spaces?</summary>
+            <p>Yes. Each Confluence space has its own independent policy inside <strong>SignOff Audit Dashboard</strong>. You can disable Grace Mode completely (so every edit requires re-approval) or enforce a consecutive minor-edit cap.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the SHA-256 audit chain help with ISO 27001 or SOC 2 audits?</summary>
+            <p>Every approval event stores a canonical SHA-256 digest linking the event timestamp, actor <code>accountId</code>, page version, action, justification, and previous event hash. Auditors can verify chain integrity live inside Confluence and export the full ledger as a formula-safe CSV.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does SignOff Lite modify our Confluence page content?</summary>
+            <p>No. SignOff Lite requests only read scopes on Confluence pages and spaces — it never modifies page body content or injects brittle page markup.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does any approval or policy data leave Atlassian Cloud?</summary>
+            <p>Never. All approval records and SHA-256 audit logs live exclusively inside Atlassian Forge KVS with zero external egress. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a>.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>SignOff Lite</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
