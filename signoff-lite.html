@@ -38,7 +38,7 @@
             </div>
             <h1 style="margin:0 0 8px;">SignOff Lite</h1>
             <p class="hero-lead" style="margin:0;">
-              Smart Electronic Page Approvals for Confluence Cloud with <strong>Minor-Edit Grace Mode</strong> and a live-verified <strong>SHA-256 Tamper-Evident Audit Trail</strong>.
+              Smart Electronic Page Approvals for Confluence Cloud with <strong>Minor-Edit Grace Mode</strong> and a live-verified <strong>SHA-256 Integrity-Checked Audit Trail</strong>.
             </p>
           </div>
         </div>
@@ -105,11 +105,11 @@
         <h3>2. Flexible Multi-Approver Electronic Sign-Off</h3>
         <p>Assign one or multiple Confluence approvers per page and select either <strong>All assigned approvers</strong> or an <strong>N-of-M Quorum</strong> (for example, any 2 of 3 Engineering/Security leads). Enforce optional or mandatory justification notes per space for SOPs, runbooks, and compliance policies.</p>
 
-        <h3>3. SHA-256 Tamper-Evident Audit Chain</h3>
-        <p>Every review submission, electronic approval, rejection, Minor-Edit Grace preservation, and major-change invalidation is deterministically hashed and cryptographically chained using <strong>SHA-256</strong> inside Atlassian Forge Storage (<code>@forge/kvs</code>). Built-in live chain integrity verification flags any missing sequence or modification immediately.</p>
+        <h3>3. SHA-256 Hash-Chained Audit Trail</h3>
+        <p>Every review submission, approval, rejection, Minor-Edit Grace preservation, and major-change invalidation is deterministically hashed and chained with <strong>SHA-256</strong> inside Atlassian Forge Storage (<code>@forge/kvs</code>). Built-in chain verification flags missing sequence numbers or unlogged record alterations. <em>Note:</em> This hash chain provides application-level integrity checking within Forge Storage and does not constitute WORM immutable storage, cryptographic third-party notarization, or compliance certification.</p>
 
         <h3>4. Space Audit Dashboard &amp; Formula-Safe Auditor CSV Export</h3>
-        <p>Filter all tracked pages in a space by approval status and export either the <strong>Space Compliance Summary</strong> or the <strong>Full SHA-256 Audit Ledger</strong> as RFC 4180 CSV (with UTF-8 BOM for Excel and OWASP formula-injection neutralization for leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, and CR characters) — ready for ISO 27001, SOC 2, or HIPAA audits.</p>
+        <p>Filter tracked pages you have permission to view in a space by approval status and export either the <strong>Space Summary</strong> or the <strong>Full SHA-256 Audit Ledger</strong> as RFC 4180 CSV (with UTF-8 BOM for Excel and OWASP formula-injection neutralization). Both the dashboard and CSV exports strictly enforce your Confluence page and space permissions server-side, and policy changes require space administrator permissions.</p>
 
         <h2 id="permissions">Permissions, Scopes &amp; Storage</h2>
         <div class="table-wrap">
@@ -155,8 +155,8 @@
             <p>Yes. Each Confluence space has its own independent policy inside <strong>SignOff Audit Dashboard</strong>. You can disable Grace Mode completely (so every edit requires re-approval) or enforce a consecutive minor-edit cap.</p>
           </details>
           <details class="faq-item">
-            <summary>How does the SHA-256 audit chain help with ISO 27001 or SOC 2 audits?</summary>
-            <p>Every approval event stores a canonical SHA-256 digest linking the event timestamp, actor <code>accountId</code>, page version, action, justification, and previous event hash. Auditors can verify chain integrity live inside Confluence and export the full ledger as a formula-safe CSV.</p>
+            <summary>How does the SHA-256 audit chain work, and what are its boundaries?</summary>
+            <p>Every approval event stores a canonical SHA-256 digest linking the event timestamp, actor <code>accountId</code>, page version, action, justification, and previous event hash inside Atlassian Forge Storage. You can verify chain consistency inside Confluence and export the log as CSV to support internal reviews, though it does not replace WORM immutable storage or formal third-party compliance certification.</p>
           </details>
           <details class="faq-item">
             <summary>Does SignOff Lite modify our Confluence page content?</summary>
