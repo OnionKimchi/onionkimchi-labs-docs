@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-label="FreshGuard Icon">
+  <defs>
+    <linearGradient id="fg-bg" x1="12" y1="8" x2="132" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#004D40"/>
+      <stop offset="52%" stop-color="#00796B"/>
+      <stop offset="100%" stop-color="#00B8A9"/>
+    </linearGradient>
+    <linearGradient id="fg-shield" x1="34" y1="24" x2="110" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E3FCEF"/>
+    </linearGradient>
+    <linearGradient id="fg-leaf" x1="56" y1="48" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#36B37E"/>
+      <stop offset="100%" stop-color="#006644"/>
+    </linearGradient>
+    <linearGradient id="fg-sweep" x1="72" y1="30" x2="114" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#79F2C0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#79F2C0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Tile Background -->
+  <rect x="4" y="4" width="136" height="136" rx="30" fill="url(#fg-bg)"/>
+  <rect x="6" y="6" width="132" height="132" rx="28" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- Subtle Radar Rings Behind Shield -->
+  <circle cx="72" cy="72" r="52" stroke="#79F2C0" stroke-opacity="0.22" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="72" cy="72" r="39" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M72 72 L72 20 A52 52 0 0 1 124 72 Z" fill="url(#fg-sweep)"/>
+
+  <!-- Shield Body -->
+  <path d="M72 23 L109 36 V69 C109 94.5 93.2 111.5 72 121 C50.8 111.5 35 94.5 35 69 V36 L72 23 Z" fill="url(#fg-shield)"/>
+  <path d="M72 29 L103 40 V68.5 C103 90.2 89.6 105.2 72 113.8 C54.4 105.2 41 90.2 41 68.5 V40 L72 29 Z" stroke="#00875A" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Fresh Leaf Emblem Inside Shield -->
+  <path d="M92 48 C70 48 53 60 52 84 C52 86.5 52.5 89 53.5 91 C75.5 92 92 77 92 48 Z" fill="url(#fg-leaf)"/>
+  <path d="M51 93 C61 81 73 70 86 57" stroke="#E3FCEF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M64 79 L62 67 M74 70 L84 68" stroke="#E3FCEF" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Live Verified Radar Pulse Dot -->
+  <circle cx="105" cy="101" r="14" fill="#003D33" fill-opacity="0.28"/>
+  <circle cx="104" cy="99" r="13" fill="#36B37E" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M98.5 99 L102.2 102.7 L109.8 95" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

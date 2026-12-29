@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TargetClock Documentation — Simple SLA &amp; Response Radar for Jira</title>
+  <meta name="description" content="User documentation for TargetClock on Jira Cloud by OnionKimchi Labs: First Response & Resolution SLA timers, business hours & holidays, pause statuses, No-Empty-Panel Diagnostic Engine, Breach Radar, Dashboard Gadget, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/targetclock-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (10)</a>
+        <a href="index.html#jira-apps" class="active">Jira Apps</a>
+        <a href="index.html#confluence-apps">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/targetclock-icon.svg" alt="TargetClock Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-blue">Jira Cloud · Read-Only</span>
+              <span class="badge badge-green">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">TargetClock</h1>
+            <p class="hero-lead" style="margin:0;">
+              Simple Business-Hours <strong>First Response &amp; Resolution SLA</strong> timers, pause-status tracking, Breach Radar, Dashboard Gadget, and the <strong>No-Empty-Panel Diagnostic Engine</strong> for Jira Cloud.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <p>Start tracking First Response and Resolution SLAs across Jira Software or Jira Work Management in under 2 minutes — no Jira Service Management license required, no custom fields, and zero write permissions.</p>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>TargetClock</strong> on your Jira Cloud site.</li>
+          <li><strong>Check Live SLA Timers on Any Issue:</strong> Open any Jira issue and expand the <strong>TargetClock SLA</strong> panel. Smart defaults work immediately — and the built-in Diagnostic Engine shows exactly which rule matched, whether the clock is paused, or why an issue is excluded.</li>
+          <li><strong>Tune Business Hours, Holidays &amp; Targets:</strong> Open <strong>TargetClock SLA Radar</strong> in the left project sidebar to configure your IANA timezone (e.g., <code>America/New_York</code>, <code>Europe/London</code>, <code>Asia/Seoul</code>, <code>UTC</code>), Mon–Fri work hours, <code>YYYY-MM-DD</code> company holidays, pause statuses (e.g., <code>Waiting for Customer</code>, <code>On Hold</code>, <code>Blocked</code>), and Issue Type / Priority targets.</li>
+          <li><strong>Add the Breach Radar to Executive Dashboards:</strong> Edit any Jira Dashboard → <strong>Add gadget</strong> → select <strong>TargetClock SLA Radar</strong> to monitor live First Response &amp; Resolution compliance % and urgent breaching issues.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>Module Title</th>
+                <th>Role in Jira Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:issuePanel</code></td>
+                <td><strong>TargetClock SLA</strong></td>
+                <td>Inside any Jira issue view (key: <code>targetclock-panel</code>). Displays live First Response and Resolution SLA countdowns, business-hours elapsed time, pause state, and the <strong>No-Empty-Panel Diagnostic Engine</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>jira:projectPage</code></td>
+                <td><strong>TargetClock SLA Radar</strong></td>
+                <td>Left Project Sidebar → <strong>TargetClock SLA Radar</strong> (route: <code>targetclock</code>). Urgency-sorted Breach Radar (<code>Breached</code> → <code>At Risk</code> → <code>On Track</code> → <code>Paused</code> → <code>Met</code>), compliance KPIs, project SLA calendar/rule settings, and OWASP-safe CSV export.</td>
+              </tr>
+              <tr>
+                <td><code>jira:dashboardGadget</code></td>
+                <td><strong>TargetClock SLA Radar</strong></td>
+                <td>Native Forge UI Kit Dashboard Gadget (key: <code>targetclock-gadget</code>) with native Edit &amp; View modes displaying First Response &amp; Resolution SLA compliance %, business-hours countdowns, and urgent breaching tickets across projects.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. No-Empty-Panel Diagnostic Engine (Zero Mystery Panels)</h3>
+        <p>Legacy SLA apps silently render a blank panel whenever a workflow status changes, creating confusion and admin tickets. TargetClock <strong>never</strong> renders a mystery blank box — every issue clearly explains:</p>
+        <ul>
+          <li>Which exact SLA rule matched (<strong>Issue Type override</strong>, <strong>Priority target</strong>, or <strong>Default template</strong>).</li>
+          <li>Why a clock is currently paused (for example, <code>"Waiting for Customer"</code>) and what transition resumes it.</li>
+          <li>Why an issue is excluded (for example, an excluded issue type like <code>Epic</code> or project SLA disabled).</li>
+        </ul>
+
+        <h3>2. Real Business Hours, Holidays, DST &amp; Pause Statuses</h3>
+        <ul>
+          <li><strong>IANA Timezone &amp; DST Accuracy:</strong> Configure your team's real IANA timezone, working days/hours, and <code>YYYY-MM-DD</code> company holidays with clean Daylight Saving Time transitions.</li>
+          <li><strong>Changelog-Reconstructed Timers:</strong> Reconstructs exact elapsed business minutes directly from Jira's native status changelog — pausing automatically on waiting statuses (<code>Waiting for Customer</code>, <code>On Hold</code>, <code>Blocked</code>), stopping on <code>Done</code>, and automatically resuming if a ticket is reopened.</li>
+        </ul>
+
+        <h3>3. Project Breach Radar, Dashboard Gadget &amp; OWASP-Safe CSV Export</h3>
+        <p>Spot SLA risks before customers escalate. Both the <strong>Project Breach Radar</strong> and the <strong>Jira Dashboard Gadget</strong> sort urgent issues first (<code>Breached</code> → <code>At Risk</code> → <code>On Track</code> → <code>Paused</code> → <code>Met</code>), report live First Response and Resolution compliance %, and export RFC 4180 UTF-8 CSV reports with built-in OWASP spreadsheet formula-injection neutralization.</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Read-Only Security</h2>
+        <div class="callout callout-green">
+          <p><strong>Strictly Read-Only on Jira Data:</strong> TargetClock requests <strong>zero <code>write:jira-work</code> permissions</strong>. All Jira queries execute strictly in the signed-in user's permission context (<code>api.asUser()</code>) with zero external egress.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads Jira issues, comments/response timestamps, and status changelogs in the viewing user's context (<code>api.asUser()</code>) to compute First Response and Resolution SLAs on demand.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists only per-project SLA rules, business-hours calendars, holiday lists, pause/stop status names, and dashboard gadget preferences inside Atlassian Forge KVS (<code>@forge/kvs</code>). <strong>Issue content and changelogs are never persisted.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Pricing</h2>
+        <p><strong>Free for teams up to 10 Jira users</strong>, then approximately <strong>$0.55/user/month</strong> (11–100 users, ~64% less than legacy enterprise SLA apps) with an ~17% annual discount and volume discounts for larger tiers on Atlassian Marketplace.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do we need Jira Service Management (JSM) to use TargetClock?</summary>
+            <p>No. TargetClock works on any Jira Software, Jira Work Management, or Jira Service Management Cloud project — ideal for engineering bug triage, internal IT/Ops, and agency delivery queues.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does TargetClock work retroactively on existing Jira issues?</summary>
+            <p>Yes. Because TargetClock reconstructs elapsed business minutes directly from Jira's native status changelog and response timestamps, you immediately see accurate SLA compliance on existing and historical tickets.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens when a resolved issue is reopened?</summary>
+            <p>TargetClock automatically detects the reopen transition in the issue's status changelog and resumes the SLA clock cleanly without losing prior elapsed business minutes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does TargetClock store our Jira tickets or send data outside Atlassian Cloud?</summary>
+            <p>Never. TargetClock runs 100% natively on Atlassian Forge with zero external egress permissions and stores only your project SLA configuration in Forge KVS. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a>.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>TargetClock</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="releasepulse.html">ReleasePulse</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="freshguard.html">FreshGuard</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

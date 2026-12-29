@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshGuard Documentation — Stale Page &amp; Content Freshness Radar for Confluence</title>
+  <meta name="description" content="User documentation for FreshGuard on Confluence Cloud by OnionKimchi Labs: 1-click zero-version-bump verification, evergreen label protection, orphan & deactivated owner detection, dry-run archive radar, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/freshguard-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (10)</a>
+        <a href="index.html#jira-apps">Jira Apps</a>
+        <a href="index.html#confluence-apps" class="active">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/freshguard-icon.svg" alt="FreshGuard Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-blue">Confluence Cloud · Read-Only</span>
+              <span class="badge badge-green">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">FreshGuard</h1>
+            <p class="hero-lead" style="margin:0;">
+              Lightweight, zero-egress Confluence content freshness radar with <strong>1-Click Zero-Version-Bump Verification</strong>, Evergreen label protection, and Dry-Run Archive Candidate detection.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Confluence Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <p>FreshGuard runs 100% natively on Atlassian Forge with strictly read-only Confluence scopes — no page writes, no version-history spam, and 1-minute space defaults.</p>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>FreshGuard</strong> on your Confluence Cloud site.</li>
+          <li><strong>Review Space Freshness Defaults:</strong> Open <strong>FreshGuard Content Radar</strong> in your Confluence space sidebar to configure your review cadence, inactivity archive-candidate threshold (default <code>180 days</code>), clock mode (<em>Last Verified OR Modified</em> vs. <em>Strict Last Verified Only</em>), and Evergreen exemption labels.</li>
+          <li><strong>Verify Pages Without Bumping Versions:</strong> Open any Confluence page and click <strong>FreshGuard Status</strong> directly under the page title (Content Byline). Assign a page owner, set a review cadence, or click <strong>Verify Page</strong> — recording verification cleanly in Forge KVS without creating a new Confluence page version.</li>
+          <li><strong>Embed Badges &amp; Export Audit CSVs:</strong> Optionally insert the <strong>FreshGuard Freshness Badge</strong> macro on critical runbooks or SOPs, and export Radar Summaries or Verification Logs as formula-safe RFC 4180 CSV from the Content Radar.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Confluence Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>Module Title / Schedule</th>
+                <th>Role in Confluence Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>confluence:contentBylineItem</code></td>
+                <td><strong>FreshGuard Status</strong></td>
+                <td>Native byline item under every page title (key: <code>freshguard-byline</code>). Verify page freshness in one click without bumping the page version, assign a page owner, set review cadence, and inspect verification history.</td>
+              </tr>
+              <tr>
+                <td><code>macro</code></td>
+                <td><strong>FreshGuard Freshness Badge</strong></td>
+                <td>Zero-lag inline page macro (key: <code>freshguard-badge</code>) rendering live freshness status, page owner, and next review date right inside SOPs, runbooks, and team handbooks.</td>
+              </tr>
+              <tr>
+                <td><code>confluence:spacePage</code></td>
+                <td><strong>FreshGuard Content Radar</strong></td>
+                <td>Space-level hygiene dashboard (route: <code>freshguard-radar</code>) surfacing Fresh, Due Soon, Stale, Orphan, Deactivated Owner, Evergreen, and Dry-Run Archive Candidate pages, space settings, and OWASP-safe CSV exports.</td>
+              </tr>
+              <tr>
+                <td><code>scheduledTrigger</code></td>
+                <td><code>freshguard-weekly-scan</code> (<code>interval: week</code>)</td>
+                <td>Automated weekly Forge background scan (<code>weekly-scan-fn</code>) that refreshes space freshness metrics inside Atlassian Forge Storage with zero external calls.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Zero-Version-Bump 1-Click Verification</h3>
+        <ul>
+          <li><strong>No Version-History Spam:</strong> Confirm a Confluence page is still accurate straight from the Content Byline. FreshGuard stores verification records in Atlassian Forge KVS (<code>@forge/kvs</code>) — never bumping the Confluence page version number and never spamming page watchers.</li>
+          <li><strong>Dual Clock Modes:</strong> Choose <strong>Last Verified OR Modified</strong> for fast-moving product teams, or <strong>Strict Last Verified Only</strong> for compliance wikis and controlled SOPs.</li>
+        </ul>
+
+        <h3>2. Evergreen Label Protection</h3>
+        <p>Automatically exempt foundational handbooks and reference pages carrying <code>evergreen</code>, <code>freshguard-exempt</code>, or <code>do-not-archive</code> labels (fully customizable per space) so evergreen documentation is never flagged as stale or proposed for archiving.</p>
+
+        <h3>3. Orphan &amp; Deactivated Owner Detection</h3>
+        <p>Immediately identify Confluence pages missing a designated owner or assigned to an inactive/departed employee account so teams can reassign stewardship before critical runbooks rot.</p>
+
+        <h3>4. Dry-Run Archive Candidate Radar (Strictly Read-Only v1)</h3>
+        <p>Preview every page exceeding your configured inactivity threshold (default <strong>180 days</strong>) along with clear explanations before anyone archives or deletes a single document. Because FreshGuard requests zero write scopes on Confluence pages in v1, accidental mass-archiving is technically impossible.</p>
+
+        <h3>5. Formula-Safe RFC 4180 Audit CSV Export</h3>
+        <p>Export Space Radar Summaries and Verification Logs as RFC 4180 CSV with UTF-8 BOM for Microsoft Excel and built-in OWASP spreadsheet formula-injection neutralization (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, and <code>\r</code>).</p>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Read-Only Security</h2>
+        <div class="callout callout-green">
+          <p><strong>Strictly Read-Only on Confluence Pages:</strong> FreshGuard requests <strong>zero <code>write:page:confluence</code> permissions</strong>. It cannot edit, archive, delete, or bump the version of any Confluence page.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:page:confluence</code></td>
+                <td>Reads page metadata, last-updated timestamps, and author references to compute freshness status and dry-run archive candidates.</td>
+              </tr>
+              <tr>
+                <td><code>read:space:confluence</code></td>
+                <td>Reads space metadata and lists pages for the <strong>FreshGuard Content Radar</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>read:label:confluence</code></td>
+                <td>Checks page labels (such as <code>evergreen</code>, <code>freshguard-exempt</code>, <code>do-not-archive</code>) to enforce Evergreen Label Protection.</td>
+              </tr>
+              <tr>
+                <td><code>read:confluence-user</code></td>
+                <td>Resolves Confluence user display names and detects inactive/deactivated page owners.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists page verification records, assigned owners, review cadences, space freshness settings, and weekly radar snapshots inside Atlassian Forge KVS (<code>@forge/kvs</code>). Page body text is never stored.</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Pricing</h2>
+        <p><strong>Free for teams up to 10 Confluence users</strong>, then approximately <strong>$0.45/user/month</strong> (11–100 users) with volume discounts for larger tiers on Atlassian Marketplace — over 4× less expensive than heavy legacy archiving suites while staying 100% Runs on Atlassian.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does clicking "Verify" in FreshGuard bump the Confluence page version or email watchers?</summary>
+            <p>No. Verification logs are written exclusively to Atlassian Forge KVS (<code>@forge/kvs</code>). FreshGuard has zero page-write scopes, so it never creates a new page version or triggers watcher notification spam.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can FreshGuard automatically archive or delete our Confluence pages?</summary>
+            <p>No. In v1, FreshGuard operates in strictly read-only Dry-Run mode (no <code>write:page:confluence</code> scope). It surfaces Archive Candidates with transparent reasons so space owners stay 100% in control of archiving decisions.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do we prevent core handbooks from showing up as stale?</summary>
+            <p>Add an Evergreen label such as <code>evergreen</code>, <code>freshguard-exempt</code>, or <code>do-not-archive</code> (or configure your own custom exemption labels per space in Content Radar settings).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does any Confluence page content or owner data leave Atlassian Cloud?</summary>
+            <p>Never. FreshGuard runs 100% natively on Atlassian Forge with zero external egress permissions and never copies page body content. See our <a href="privacy.html">Privacy Policy &amp; Security Statement</a>.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>FreshGuard</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="releasepulse.html">ReleasePulse</a>
+        <a href="targetclock.html">TargetClock</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

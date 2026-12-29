@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OnionKimchi Labs — Runs on Atlassian Apps for Jira &amp; Confluence Cloud</title>
-  <meta name="description" content="Seven lightweight, affordable, 100% Runs on Atlassian Forge apps for Jira Cloud and Confluence Cloud by OnionKimchi Labs: Worklog Lite, CheckGate, StatusFlow, SafeTemplates, FairCover, TableLite, and SignOff Lite.">
+  <meta name="description" content="Ten lightweight, affordable, 100% Runs on Atlassian Forge apps for Jira Cloud and Confluence Cloud by OnionKimchi Labs: Worklog Lite, CheckGate, StatusFlow, SafeTemplates, FairCover, ReleasePulse, TargetClock, TableLite, SignOff Lite, and FreshGuard.">
   <link rel="icon" type="image/svg+xml" href="assets/worklog-lite-icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,7 +16,7 @@
         <span>OnionKimchi Labs</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html" class="active">All Apps (7)</a>
+        <a href="index.html" class="active">All Apps (10)</a>
         <a href="#jira-apps">Jira Apps</a>
         <a href="#confluence-apps">Confluence Apps</a>
         <a href="privacy.html">Privacy &amp; Security</a>
@@ -32,24 +32,24 @@
         <span class="badge badge-green">Runs on Atlassian Forge</span>
         <h1>Focused apps for Jira &amp; Confluence Cloud.</h1>
         <p class="hero-lead">
-          Seven lightweight apps built natively on <strong>Atlassian Forge</strong> by <strong>OnionKimchi Labs</strong>.
-          Customer data stays inside Atlassian Cloud with zero external servers — three apps are completely free, and four paid apps start free for teams up to 10 users.
+          Ten lightweight apps built natively on <strong>Atlassian Forge</strong> by <strong>OnionKimchi Labs</strong>.
+          Customer data stays inside Atlassian Cloud with zero external servers — three apps are completely free, and seven paid apps start free for teams up to 10 users.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#jira-apps">Jira Cloud Apps (5)</a>
-          <a class="btn btn-primary" href="#confluence-apps">Confluence Cloud Apps (2)</a>
+          <a class="btn btn-primary" href="#jira-apps">Jira Cloud Apps (7)</a>
+          <a class="btn btn-primary" href="#confluence-apps">Confluence Cloud Apps (3)</a>
           <a class="btn btn-secondary" href="privacy.html">Privacy &amp; Security</a>
           <a class="btn btn-secondary" href="support.html">Support</a>
         </div>
       </div>
     </section>
 
-    <!-- Jira Cloud Apps (5) -->
+    <!-- Jira Cloud Apps (7) -->
     <section class="section" id="jira-apps">
       <div class="container">
         <h2 class="section-title">Jira Cloud Apps</h2>
         <p class="section-subtitle">
-          Fast, native Jira Cloud utilities for timesheets, checklists, workflow metrics, issue hierarchies, and out-of-office coverage.
+          Fast, native Jira Cloud utilities for timesheets, checklists, workflow metrics, issue hierarchies, out-of-office coverage, release notes, and business-hours SLAs.
         </p>
 
         <div class="grid-3">
@@ -192,19 +192,75 @@
               <a class="btn btn-primary" href="faircover.html">Read Docs</a>
             </div>
           </article>
+
+          <!-- 6. ReleasePulse -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/releasepulse-icon.svg" alt="ReleasePulse app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">ReleasePulse</h3>
+                <p class="app-card-sub">Zero-Egress Release Notes Generator</p>
+              </div>
+            </div>
+            <p>
+              Turn Jira Fix Versions or custom JQL queries into deterministic, customer-ready release notes with internal-ticket filtering and 1-click PII stripping.
+            </p>
+            <ul class="feature-list">
+              <li>Strictly read-only Jira access (<code>read:jira-work</code>)</li>
+              <li>Deterministic Fix Version &amp; JQL section grouping</li>
+              <li>Internal-ticket exclusion + transparent Excluded Audit</li>
+              <li>Zero-write Issue Panel overrides &amp; PII stripping</li>
+              <li>Markdown, Plain Text, Confluence &amp; OWASP-safe CSV</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.40/user/mo (11–100)
+              </div>
+              <a class="btn btn-primary" href="releasepulse.html">Read Docs</a>
+            </div>
+          </article>
+
+          <!-- 7. TargetClock -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/targetclock-icon.svg" alt="TargetClock app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">TargetClock</h3>
+                <p class="app-card-sub">Simple SLA &amp; Response Radar</p>
+              </div>
+            </div>
+            <p>
+              Business-hours First Response &amp; Resolution SLA timers with automatic pause statuses, Breach Radar, Dashboard Gadget, and zero mystery blank panels.
+            </p>
+            <ul class="feature-list">
+              <li>Strictly read-only Jira access (<code>read:jira-work</code>)</li>
+              <li>No-Empty-Panel Diagnostic Engine on every issue</li>
+              <li>IANA timezones, holidays, DST &amp; pause statuses</li>
+              <li>Urgency-sorted Breach Radar &amp; Dashboard Gadget</li>
+              <li>RFC 4180 OWASP formula-safe CSV audit export</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.55/user/mo (11–100)
+              </div>
+              <a class="btn btn-primary" href="targetclock.html">Read Docs</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Confluence Cloud Apps (2) -->
+    <!-- Confluence Cloud Apps (3) -->
     <section class="section section-alt" id="confluence-apps">
       <div class="container">
         <h2 class="section-title">Confluence Cloud Apps</h2>
         <p class="section-subtitle">
-          Native Confluence Cloud apps for table filtering, aggregation, page sign-offs, and compliance audit exports.
+          Native Confluence Cloud apps for table filtering, aggregation, page sign-offs, content freshness tracking, and compliance audit exports.
         </p>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <!-- 6. TableLite -->
           <article class="card">
             <div class="app-card-top">
@@ -260,6 +316,34 @@
               <a class="btn btn-primary" href="signoff-lite.html">Read Docs</a>
             </div>
           </article>
+
+          <!-- 10. FreshGuard -->
+          <article class="card">
+            <div class="app-card-top">
+              <img class="app-card-icon" src="assets/freshguard-icon.svg" alt="FreshGuard app icon" width="56" height="56">
+              <div>
+                <h3 class="app-card-title">FreshGuard</h3>
+                <p class="app-card-sub">Stale Page &amp; Content Freshness Radar</p>
+              </div>
+            </div>
+            <p>
+              Keep Confluence wikis fresh without version-history spam using <strong>1-Click Zero-Version-Bump Verification</strong>, Evergreen label protection, and Dry-Run Archive Radar.
+            </p>
+            <ul class="feature-list">
+              <li>Read-only Confluence scopes (zero page writes in v1)</li>
+              <li>1-click verification in Forge KVS (no version bump)</li>
+              <li>Evergreen label exemption &amp; deactivated owner radar</li>
+              <li>Dry-Run Archive Candidate Radar + weekly scan</li>
+              <li>Dual clock modes &amp; OWASP formula-safe CSV export</li>
+            </ul>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Free ≤10 users</strong><br>
+                ~$0.45/user/mo (11–100)
+              </div>
+              <a class="btn btn-primary" href="freshguard.html">Read Docs</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -268,13 +352,13 @@
       <div class="container">
         <h2 class="section-title">Why "Runs on Atlassian" Matters for Security Reviews</h2>
         <p class="section-subtitle">
-          All 7 OnionKimchi Labs apps are built exclusively on Atlassian Forge (<code>nodejs22.x</code>, native UI Kit, and <code>@forge/kvs</code>) with zero external network permissions in <code>manifest.yml</code>.
+          All 10 OnionKimchi Labs apps are built exclusively on Atlassian Forge (<code>nodejs22.x</code>, native UI Kit, and <code>@forge/kvs</code>) with zero external network permissions in <code>manifest.yml</code>.
         </p>
 
         <div class="trust-grid">
           <div class="trust-item">
             <strong>Zero External Egress</strong>
-            <span>No <code>permissions.external</code> block in any of our 7 app manifests. Customer data never leaves Atlassian Cloud.</span>
+            <span>No <code>permissions.external</code> block in any of our 10 app manifests. Customer data never leaves Atlassian Cloud.</span>
           </div>
           <div class="trust-item">
             <strong>Atlassian-Hosted Storage</strong>
@@ -296,7 +380,7 @@
       <div class="container">
         <h2 class="section-title">Pricing Overview</h2>
         <p class="section-subtitle">
-          Three Jira apps are completely free for all user tiers. Four paid apps are free for up to 10 users and start at $0.40–$0.50/user/month through Atlassian Marketplace.
+          Three Jira apps are completely free for all user tiers. Seven paid apps are free for up to 10 users and start at $0.40–$0.55/user/month through Atlassian Marketplace.
         </p>
 
         <div class="table-wrap">
@@ -353,6 +437,22 @@
                 <td><strong>None</strong></td>
               </tr>
               <tr>
+                <td><strong><a href="releasepulse.html">ReleasePulse</a></strong></td>
+                <td>Jira Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>~$0.40 / user / mo<br><small>Volume discounts for larger tiers</small></td>
+                <td><code>read:jira-work</code>, <code>storage:app</code> (Read-Only)</td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
+                <td><strong><a href="targetclock.html">TargetClock</a></strong></td>
+                <td>Jira Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>~$0.55 / user / mo<br><small>Volume discounts &amp; annual savings</small></td>
+                <td><code>read:jira-work</code>, <code>storage:app</code> (Read-Only)</td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
                 <td><strong><a href="tablelite.html">TableLite</a></strong></td>
                 <td>Confluence Cloud</td>
                 <td><span class="badge badge-green">Free</span></td>
@@ -366,6 +466,14 @@
                 <td><span class="badge badge-green">Free</span></td>
                 <td>$0.40 / user / mo<br><small>Volume discounts for larger tiers</small></td>
                 <td><code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-user</code>, <code>storage:app</code></td>
+                <td><strong>None</strong></td>
+              </tr>
+              <tr>
+                <td><strong><a href="freshguard.html">FreshGuard</a></strong></td>
+                <td>Confluence Cloud</td>
+                <td><span class="badge badge-green">Free</span></td>
+                <td>~$0.45 / user / mo<br><small>Volume discounts for larger tiers</small></td>
+                <td><code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:label:confluence</code>, <code>read:confluence-user</code>, <code>storage:app</code> (Read-Only)</td>
                 <td><strong>None</strong></td>
               </tr>
             </tbody>
@@ -390,8 +498,11 @@
         <a href="statusflow.html">StatusFlow</a>
         <a href="safetemplates.html">SafeTemplates</a>
         <a href="faircover.html">FairCover</a>
+        <a href="releasepulse.html">ReleasePulse</a>
+        <a href="targetclock.html">TargetClock</a>
         <a href="tablelite.html">TableLite</a>
         <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="freshguard.html">FreshGuard</a>
         <a href="privacy.html">Privacy &amp; Security</a>
         <a href="terms.html">EULA / Terms</a>
         <a href="support.html">Support</a>

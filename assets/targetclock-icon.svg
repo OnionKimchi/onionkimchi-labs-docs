@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" fill="none" role="img" aria-label="TargetClock Icon">
+  <defs>
+    <linearGradient id="tc-bg" x1="12" y1="8" x2="132" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091E42"/>
+      <stop offset="55%" stop-color="#172B4D"/>
+      <stop offset="100%" stop-color="#253858"/>
+    </linearGradient>
+    <linearGradient id="tc-ring" x1="30" y1="30" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE380"/>
+      <stop offset="55%" stop-color="#FFAB00"/>
+      <stop offset="100%" stop-color="#FF8B00"/>
+    </linearGradient>
+    <linearGradient id="tc-arc" x1="72" y1="26" x2="118" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFAB00" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFAB00" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Tile Background -->
+  <rect x="4" y="4" width="136" height="136" rx="30" fill="url(#tc-bg)"/>
+  <rect x="6" y="6" width="132" height="132" rx="28" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Outer Radar Sweep & Crosshair Ticks -->
+  <circle cx="72" cy="72" r="48" stroke="#FFAB00" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M72 72 L72 24 A48 48 0 0 1 120 72 Z" fill="url(#tc-arc)"/>
+
+  <!-- Target Crosshair Marks (N/E/S/W) -->
+  <path d="M72 17 V27 M72 117 V127 M17 72 H27 M117 72 H127" stroke="#FFAB00" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Clock Face Ring -->
+  <circle cx="72" cy="72" r="37" fill="#FFFFFF" fill-opacity="0.06" stroke="url(#tc-ring)" stroke-width="5.5"/>
+  <circle cx="72" cy="72" r="24" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.8"/>
+
+  <!-- SLA Countdown Progress Arc (Green/Teal Healthy Quadrant) -->
+  <path d="M35 72 A37 37 0 0 1 72 35" stroke="#36B37E" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Clock Hands -->
+  <path d="M72 72 V49" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M72 72 L91 63" stroke="#FFAB00" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="72" cy="72" r="5.5" fill="#FFFFFF" stroke="#091E42" stroke-width="2"/>
+
+  <!-- Urgent Radar Ping Dot -->
+  <circle cx="102" cy="44" r="7.5" fill="#FF5630" stroke="#FFFFFF" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReleasePulse Documentation — Zero-Egress Release Notes Generator for Jira</title>
+  <meta name="description" content="User documentation for ReleasePulse on Jira Cloud by OnionKimchi Labs: deterministic Fix Version & JQL release notes, internal-ticket exclusion audit, zero-write issue panel overrides, PII stripping, OWASP-safe CSV, permissions, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/releasepulse-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OK</span>
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">All Apps (10)</a>
+        <a href="index.html#jira-apps" class="active">Jira Apps</a>
+        <a href="index.html#confluence-apps">Confluence Apps</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container-doc">
+        <div class="hero-app-header">
+          <img class="hero-app-icon" src="assets/releasepulse-icon.svg" alt="ReleasePulse Icon" width="76" height="76">
+          <div>
+            <div class="hero-meta">
+              <span class="badge badge-blue">Jira Cloud · Read-Only</span>
+              <span class="badge badge-green">Free ≤10 Users</span>
+            </div>
+            <h1 style="margin:0 0 8px;">ReleasePulse</h1>
+            <p class="hero-lead" style="margin:0;">
+              Fast, deterministic Jira release notes with <strong>Internal-Ticket Exclusion Audit</strong>, 1-click <strong>PII Stripping</strong>, non-destructive Issue Panel overrides, and OWASP-safe exports — 100% Runs on Atlassian.
+            </p>
+          </div>
+        </div>
+        <div class="toc">
+          <a href="#setup">Quick Start</a>
+          <a href="#modules">Jira Modules</a>
+          <a href="#features">Core Features</a>
+          <a href="#permissions">Permissions &amp; Storage</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="doc-body">
+      <div class="container-doc">
+        <h2 id="setup">Quick Start &amp; Setup</h2>
+        <p>ReleasePulse works out of the box with smart project defaults in under 1 minute — zero external webhooks, zero third-party servers, and strictly read-only Jira access.</p>
+        <ol>
+          <li><strong>Install from Atlassian Marketplace:</strong> Install <strong>ReleasePulse</strong> on your Jira Cloud site.</li>
+          <li><strong>Generate Release Notes from Any Project:</strong> Open any Jira project and click <strong>ReleasePulse</strong> in the left sidebar. Select a Jira <strong>Fix Version</strong> or enter a custom <strong>JQL</strong> query to group issues deterministically into <em>Features</em>, <em>Bug Fixes</em>, <em>Improvements</em>, <em>Breaking Changes</em>, and <em>Other</em>.</li>
+          <li><strong>Curate Per-Issue Without Editing Jira Tickets:</strong> Open any Jira issue and expand the <strong>ReleasePulse Notes</strong> panel to see its live <em>Included / Excluded</em> status, force-include or exclude it, reassign its release section, or write a customer-facing summary stored cleanly in Forge KVS.</li>
+          <li><strong>Strip PII &amp; Copy or Export:</strong> Toggle <strong>PII &amp; Assignee Stripping</strong> on, review the <strong>Excluded Audit</strong> tab, and copy ready-to-paste <strong>Markdown</strong>, <strong>Plain Text</strong>, <strong>Confluence Wiki</strong>, <strong>Confluence Storage XHTML</strong>, or download an <strong>OWASP-Safe CSV</strong>.</li>
+        </ol>
+
+        <h2 id="modules">Implemented Jira Modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forge Module Type</th>
+                <th>UI Title</th>
+                <th>Role in Jira Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>jira:projectPage</code></td>
+                <td><strong>ReleasePulse</strong></td>
+                <td>Left Project Sidebar → <strong>ReleasePulse</strong> (route: <code>releasepulse</code>). Select Fix Versions or custom JQL, configure label/issue-type section rules &amp; exclusion labels, inspect the Excluded Audit view, toggle PII stripping, and export in 5 formats.</td>
+              </tr>
+              <tr>
+                <td><code>jira:issuePanel</code></td>
+                <td><strong>ReleasePulse Notes</strong></td>
+                <td>Inside any Jira issue view (key: <code>releasepulse-panel</code>). Displays a live <em>Included / Excluded</em> preview badge and lets PMs/engineers set non-destructive overrides (force-include, exclude, section override, or polished customer-facing summary) without writing to the Jira issue.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="features">Core Features</h2>
+
+        <h3>1. Deterministic Fix Version &amp; JQL Grouping</h3>
+        <p>Group issues consistently into <strong>Features</strong>, <strong>Bug Fixes</strong>, <strong>Improvements</strong>, <strong>Breaking Changes</strong>, and <strong>Other</strong> using customizable per-project label and issue-type mapping rules stored inside Atlassian Forge KVS — zero unpredictable LLM hallucinations or external AI pipelines.</p>
+
+        <h3>2. Automatic Internal-Issue Exclusion + Excluded Audit Trail</h3>
+        <ul>
+          <li><strong>Smart Default Filters:</strong> Automatically keeps internal engineering work out of customer changelogs when tickets carry labels like <code>internal</code>, <code>no-release-notes</code>, or <code>chore</code> (fully customizable per project).</li>
+          <li><strong>Transparent Excluded Audit:</strong> Inspect every filtered-out ticket and the exact rule or override that excluded it before publishing.</li>
+        </ul>
+
+        <h3>3. Zero-Write Issue Panel Override</h3>
+        <p>Preview whether an issue will appear in upcoming release notes right on the Jira issue screen. Override inclusion status, change the target changelog section, or add a customer-friendly release summary — persisted strictly in Forge KVS without modifying native Jira fields or triggering issue-update noise.</p>
+
+        <h3>4. One-Click PII &amp; Assignee Stripping</h3>
+        <p>Before publishing to public changelogs, customer portals, or app stores, strip assignees, email addresses, Jira account mentions, and <code>@handles</code> with a single click.</p>
+
+        <h3>5. Four Ready-to-Paste Formats + OWASP-Safe CSV</h3>
+        <ul>
+          <li><strong>Markdown</strong> — Ready for GitHub Releases, docs sites, and Slack/Discord announcements.</li>
+          <li><strong>Customer-Friendly Plain Text</strong> — Clean bullets for emails and app store release notes.</li>
+          <li><strong>Confluence Wiki Copy &amp; Confluence Storage XHTML</strong> — Paste directly into internal or external Confluence release pages.</li>
+          <li><strong>OWASP-Safe CSV</strong> — RFC 4180 quoting with UTF-8 BOM for Excel and built-in spreadsheet formula-injection neutralization (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, and <code>\r</code>).</li>
+        </ul>
+
+        <h2 id="permissions">Permissions, Scopes &amp; Read-Only Security</h2>
+        <div class="callout callout-green">
+          <p><strong>Strictly Read-Only on Jira Data:</strong> ReleasePulse requests <strong>zero <code>write:jira-work</code> permissions</strong>, zero <code>asApp()</code> privilege escalation, and zero external egress. It can never modify your Jira tickets or send issue data outside Atlassian Cloud.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope / Control</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Reads Jira project Fix Versions, issues, issue types, and labels via Jira REST APIs strictly in the viewing user's permission context (<code>api.asUser()</code>).</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persists per-project section/exclusion rules and per-issue non-destructive ReleasePulse overrides (include/exclude flag, section, customer summary) inside Atlassian Forge KVS (<code>@forge/kvs</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td><strong>None.</strong> <code>permissions.external</code> is completely absent from <code>manifest.yml</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pricing">Pricing</h2>
+        <p><strong>Free for teams up to 10 Jira users</strong>, then approximately <strong>$0.40/user/month</strong> (11–100 users) with volume discounts for larger tiers on Atlassian Marketplace. All 5 export formats, PII stripping, Excluded Audit, and Issue Panel overrides are included in every tier.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does ReleasePulse use external AI/LLMs or send our Jira issues to third-party servers?</summary>
+            <p>Never. ReleasePulse is 100% deterministic and Runs on Atlassian Forge with zero <code>permissions.external</code> endpoints. Your Jira issue titles, descriptions, and release notes never leave Atlassian Cloud.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do Issue Panel customer-facing summaries overwrite our Jira issue summary or description?</summary>
+            <p>No. ReleasePulse has strictly read-only Jira scopes (<code>read:jira-work</code>). All per-issue overrides and customer-facing summaries are stored non-destructively in Atlassian Forge KVS.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can we generate release notes from a custom JQL query instead of a Fix Version?</summary>
+            <p>Yes. You can switch between any Jira project Fix Version or a custom JQL query (for example, sprint-based or label-based releases) right inside the ReleasePulse project page.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can users see restricted Jira issues in generated release notes?</summary>
+            <p>No. All Jira queries execute via <code>api.asUser()</code>, so Jira automatically enforces each user's native project and issue security permissions.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ReleasePulse</strong> · Built by OnionKimchi Labs
+        <p class="footer-note">
+          Need help? Email <a href="mailto:jungjung21b@gmail.com">jungjung21b@gmail.com</a> or visit <a href="support.html">Support</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All Apps</a>
+        <a href="worklog-lite.html">Worklog Lite</a>
+        <a href="checkgate.html">CheckGate</a>
+        <a href="statusflow.html">StatusFlow</a>
+        <a href="safetemplates.html">SafeTemplates</a>
+        <a href="faircover.html">FairCover</a>
+        <a href="targetclock.html">TargetClock</a>
+        <a href="tablelite.html">TableLite</a>
+        <a href="signoff-lite.html">SignOff Lite</a>
+        <a href="freshguard.html">FreshGuard</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
